@@ -32,6 +32,22 @@ SEED = 42                      # fixed seed so the sample is reproducible
 # ---- Analysis filters ------------------------------------------------------
 MIN_WORDS = 30                 # detectors are unreliable on short reviews
 
+# ---- Extra samples (s03_build_extra.py) ------------------------------------
+PANEL_USERS = 5_000            # reviewers active both before and after ChatGPT
+PANEL_MAX_PER_PERIOD = 10      # cap reviews per user per period (heavy reviewers)
+UNVERIFIED_TARGET = 60_000     # extra unverified reviews, month-stratified (H1a power)
+
 # ---- Output files ----------------------------------------------------------
 SAMPLE_FILE = DATA / "sample.parquet"
 META_FILE = DATA / "meta_min.parquet"
+PANEL_FILE = DATA / "panel.parquet"
+UNVERIFIED_FILE = DATA / "unverified.parquet"
+META_EXTRA_FILE = DATA / "meta_extra.parquet"
+
+# dataset name -> review file (used by b01/b02 --dataset)
+DATASETS = {"sample": SAMPLE_FILE, "panel": PANEL_FILE, "unverified": UNVERIFIED_FILE}
+
+
+def tag(dataset):
+    """File-name suffix: none for the main sample (keeps first-run names)."""
+    return "" if dataset == "sample" else f"_{dataset}"
