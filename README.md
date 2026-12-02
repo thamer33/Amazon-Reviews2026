@@ -1,4 +1,4 @@
-# AI-written reviews in the wild: Amazon Reviews 2023
+# Amazon Reviews2026
 
 How much did generative AI enter Amazon reviews after ChatGPT (Nov 2022),
 and does the platform's helpful-vote system reward or penalise it?
