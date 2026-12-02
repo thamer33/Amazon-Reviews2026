@@ -1,3 +1,7 @@
-datasets<4.0
 pandas
+numpy
+pyarrow        # parquet files
 matplotlib
+statsmodels    # negative binomial regression (sub-problem B)
+torch          # detector inference
+transformers   # off-the-shelf AI-text detectors
