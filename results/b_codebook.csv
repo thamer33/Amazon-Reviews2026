@@ -11,7 +11,8 @@ verified,1 if verified purchase,control / moderator
 has_photo,1 if the review includes at least one photo,control
 review_age_days,Days between posting and the dataset's last review date,control (vote exposure)
 log_age,log(1 + review_age_days),control
-root_ttr,Lexical diversity: unique words / sqrt(words),outcome for within-reviewer test
+root_ttr,Lexical diversity: unique words / sqrt(words); rises with length,descriptive only
+mattr,"Lexical diversity: moving-average type-token ratio, 25-word window; length-robust",outcome for within-reviewer test
 title_words,Words in the review title,control
 price,Product price in USD (metadata; often missing),control
 log_rating_number,log(1 + product's total ratings) - product popularity,control
