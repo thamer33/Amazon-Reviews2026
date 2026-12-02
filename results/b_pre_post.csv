@@ -1,9 +1,9 @@
 ,before_chatgpt,after_chatgpt
-ai_score,0.0517,0.0806
-ai_flag,0.0271,0.0561
-helpful_vote,1.2534,0.8977
-rating,4.0088,4.2574
-n_words,83.6376,79.0726
-root_ttr,6.2235,6.2322
-verified,0.6246,0.4983
-has_photo,0.1526,0.2112
+ai_score,0.049,0.063
+ai_flag,0.0288,0.0438
+helpful_vote,1.4486,0.9366
+rating,3.8358,3.9243
+n_words,67.021,65.3524
+root_ttr,5.9216,5.8908
+verified,0.8499,0.8106
+has_photo,0.1659,0.2048
