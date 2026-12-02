@@ -1,0 +1,20 @@
+variable,meaning,role
+helpful_vote,Helpful (up)votes the review received,dependent (H1)
+rating,Star rating 1-5,dependent (H2) / control
+ai_score,Detector probability that the review is AI-written (0-1),main predictor
+ai_flag,1 if ai_score >= 0.5,main predictor (binary)
+post_chatgpt,1 if posted on/after 2022-11-30,period
+n_words,Words in review text,control
+log_words,log(1 + n_words),control
+rating_extremity,"|rating - 3| (0, 1 or 2)",control
+verified,1 if verified purchase,control / moderator
+has_photo,1 if the review includes at least one photo,control
+review_age_days,Days between posting and the dataset's last review date,control (vote exposure)
+log_age,log(1 + review_age_days),control
+root_ttr,Lexical diversity: unique words / sqrt(words),outcome for within-reviewer test
+title_words,Words in the review title,control
+price,Product price in USD (metadata; often missing),control
+log_rating_number,log(1 + product's total ratings) - product popularity,control
+parent_asin,Product id,fixed effect
+month,Year-month of posting,time fixed effect
+user_both_periods,1 if the reviewer has reviews both before and after ChatGPT in the sample,within-reviewer subset

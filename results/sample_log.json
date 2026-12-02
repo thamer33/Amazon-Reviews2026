@@ -1,0 +1,10 @@
+{
+  "reviews_in_window": 9084957,
+  "months": 33,
+  "sample_size": 148158,
+  "pre_chatgpt": 103743,
+  "post_chatgpt": 44415,
+  "products_in_sample": 68997,
+  "products_with_meta": 68997,
+  "seed": 42
+}
