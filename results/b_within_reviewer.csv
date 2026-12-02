@@ -1,0 +1,5 @@
+variable,users,mean_before,mean_after,mean_change,wilcoxon_p
+n_words,502,96.5625,91.4735,-5.089,0.0036
+root_ttr,502,6.5209,6.3811,-0.1398,0.003
+ai_score,502,0.0713,0.0809,0.0097,0.4434
+rating,502,4.3409,4.3722,0.0314,0.5368
