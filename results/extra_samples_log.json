@@ -1,0 +1,11 @@
+{
+  "users_both_periods_in_population": 114721,
+  "panel_users": 5000,
+  "panel_reviews": 20921,
+  "panel_reviews_pre": 12101,
+  "panel_reviews_post": 8820,
+  "unverified_long_reviews_in_population": 591098,
+  "unverified_sample": 56821,
+  "products_with_meta": 47515,
+  "seed": 42
+}
