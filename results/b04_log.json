@@ -1,0 +1,12 @@
+{
+  "h1a": {
+    "pooled_reviews": 110027,
+    "unverified_reviews": 64402,
+    "unverified_ai_flagged": 3393,
+    "main_sample_unverified_ai_flagged": 488
+  },
+  "h3": {
+    "panel_users_analysed": 5000,
+    "panel_reviews_analysed": 20921
+  }
+}
