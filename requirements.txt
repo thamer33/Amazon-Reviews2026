@@ -3,5 +3,6 @@ numpy
 pyarrow        # parquet files
 matplotlib
 statsmodels    # negative binomial regression (sub-problem B)
+scipy          # Wilcoxon test
 torch          # detector inference
 transformers   # off-the-shelf AI-text detectors
