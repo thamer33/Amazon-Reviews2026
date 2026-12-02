@@ -1,4 +1,4 @@
-# Amazon Reviews 2023 – Video Games
+# Amazon Reviews2026
 
 Research project analyzing the Video Games category of the Amazon Reviews 2023 dataset.
 
