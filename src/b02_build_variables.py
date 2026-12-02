@@ -1,16 +1,22 @@
 """Sub-problem B, step 2: build the analysis variables.
 
-Joins the shared sample, product metadata and AI scores into one
-review-level table (data/b_analysis.parquet) and writes:
-  results/b_codebook.csv       one row per variable: name, meaning, source
-  results/b_descriptives.csv   mean / sd / min / max for each variable
-  results/b_pre_post.csv       key variables before vs after ChatGPT
+Joins a review set (main sample, panel or unverified booster), product
+metadata and AI scores into one review-level table
+(data/b_analysis<suffix>.parquet) and writes:
+  results/b_codebook.csv              one row per variable: name, meaning, source
+  results/b_descriptives<suffix>.csv  mean / sd / min / max for each variable
+  results/b_pre_post<suffix>.csv      key variables before vs after ChatGPT
+The suffix is empty for the main sample, else _panel or _unverified.
+
+Review age is measured from one fixed date (WINDOW_END + 1 day) for every
+review set, so ages are comparable when sets are pooled.
 
 Only reviews with >= MIN_WORDS words enter the analysis table, because
 only those were scored.
 
 Usage:
     python src/b02_build_variables.py --detector fakespot
+    python src/b02_build_variables.py --detector fakespot --dataset panel
 """
 
 import argparse
@@ -19,7 +25,8 @@ import re
 import numpy as np
 import pandas as pd
 
-from config import DATA, META_FILE, MIN_WORDS, RESULTS, SAMPLE_FILE
+from config import (DATA, DATASETS, META_EXTRA_FILE, META_FILE, MIN_WORDS,
+                    RESULTS, WINDOW_END, tag)
 from io_utils import load_table, save_table
 
 WORD_RE = re.compile(r"[a-z']+")
@@ -38,7 +45,8 @@ CODEBOOK = [
     ("has_photo", "1 if the review includes at least one photo", "control"),
     ("review_age_days", "Days between posting and the dataset's last review date", "control (vote exposure)"),
     ("log_age", "log(1 + review_age_days)", "control"),
-    ("root_ttr", "Lexical diversity: unique words / sqrt(words)", "outcome for within-reviewer test"),
+    ("root_ttr", "Lexical diversity: unique words / sqrt(words); rises with length", "descriptive only"),
+    ("mattr", "Lexical diversity: moving-average type-token ratio, 25-word window; length-robust", "outcome for within-reviewer test"),
     ("title_words", "Words in the review title", "control"),
     ("price", "Product price in USD (metadata; often missing)", "control"),
     ("log_rating_number", "log(1 + product's total ratings) - product popularity", "control"),
@@ -53,14 +61,43 @@ def root_ttr(text):
     return len(set(words)) / np.sqrt(len(words)) if words else np.nan
 
 
+def mattr(text, window=25):
+    """Moving-average type-token ratio (Covington & McFall 2010)."""
+    w = WORD_RE.findall(text.lower())
+    if len(w) < window:
+        return len(set(w)) / len(w) if w else np.nan
+    counts, uniq, total = {}, 0, 0.0
+    for i, word in enumerate(w):
+        counts[word] = counts.get(word, 0) + 1
+        if counts[word] == 1:
+            uniq += 1
+        if i >= window:
+            old = w[i - window]
+            counts[old] -= 1
+            if counts[old] == 0:
+                uniq -= 1
+        if i >= window - 1:
+            total += uniq / window
+    return total / (len(w) - window + 1)
+
+
+def load_meta():
+    parts = [load_table(META_FILE)]
+    if META_EXTRA_FILE.exists():
+        parts.append(load_table(META_EXTRA_FILE))
+    return pd.concat(parts).drop_duplicates("parent_asin")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--detector", default="fakespot")
+    ap.add_argument("--dataset", choices=DATASETS, default="sample")
     args = ap.parse_args()
+    sfx = tag(args.dataset)
 
-    df = load_table(SAMPLE_FILE)
-    meta = load_table(META_FILE)
-    scores = load_table(RESULTS / "scores" / f"b_scores_{args.detector}.parquet")
+    df = load_table(DATASETS[args.dataset])
+    meta = load_meta()
+    scores = load_table(RESULTS / "scores" / f"b_scores_{args.detector}{sfx}.parquet")
 
     df["n_words"] = df["text"].str.split().str.len()
     df = df[df["n_words"] >= MIN_WORDS].merge(scores, on="review_id", how="inner")
@@ -76,19 +113,23 @@ def main():
     df["rating_extremity"] = (df["rating"] - 3).abs()
     df["verified"] = df["verified_purchase"].astype(int)
     df["has_photo"] = (df["n_images"] > 0).astype(int)
-    last_date = df["date"].max()
-    df["review_age_days"] = (last_date - df["date"]).dt.days
+    ref_date = pd.Timestamp(WINDOW_END) + pd.Timedelta(days=1)
+    df["review_age_days"] = (ref_date - df["date"]).dt.days
     df["log_age"] = np.log1p(df["review_age_days"])
     df["root_ttr"] = df["text"].map(root_ttr)
+    df["mattr"] = df["text"].map(mattr)
+    df["source"] = args.dataset
+    if "sample_weight" not in df:
+        df["sample_weight"] = np.nan
     df["title_words"] = df["title"].str.split().str.len().fillna(0)
     df["log_rating_number"] = np.log1p(df["rating_number"])
     periods = df.groupby("user_id")["post_chatgpt"].nunique()
     df["user_both_periods"] = df["user_id"].map(periods == 2).astype(int)
 
     keep = [c for c, _, _ in CODEBOOK] + ["review_id", "user_id", "date",
-                                          "sample_weight", "text"]
+                                          "sample_weight", "source", "text"]
     out = df[keep]
-    save_table(out, DATA / "b_analysis.parquet")
+    save_table(out, DATA / f"b_analysis{sfx}.parquet")
 
     # ---- documentation and first look --------------------------------------
     RESULTS.mkdir(exist_ok=True)
@@ -97,13 +138,13 @@ def main():
 
     numeric = out.select_dtypes("number").drop(columns=["review_id", "sample_weight"])
     desc = numeric.describe().T[["count", "mean", "std", "min", "50%", "max"]]
-    desc.round(3).to_csv(RESULTS / "b_descriptives.csv")
+    desc.round(3).to_csv(RESULTS / f"b_descriptives{sfx}.csv")
 
     pre_post = out.groupby("post_chatgpt")[
         ["ai_score", "ai_flag", "helpful_vote", "rating", "n_words",
-         "root_ttr", "verified", "has_photo"]].mean().T
+         "mattr", "verified", "has_photo"]].mean().T
     pre_post.columns = ["before_chatgpt", "after_chatgpt"]
-    pre_post.round(4).to_csv(RESULTS / "b_pre_post.csv")
+    pre_post.round(4).to_csv(RESULTS / f"b_pre_post{sfx}.csv")
 
     print(desc.round(3).to_string())
     print("\nBefore vs after ChatGPT:\n" + pre_post.round(4).to_string())

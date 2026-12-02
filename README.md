@@ -25,7 +25,21 @@ python src/b01_score_ai.py --detector fakespot --limit 2000   # quick test
 python src/b01_score_ai.py --detector fakespot                # full run (resumable)
 python src/b02_build_variables.py --detector fakespot
 python src/b03_analysis.py                                    # regressions + figures
+
+# sub-problem B, extra samples (H1a power, H3 panel)
+python src/s03_build_extra.py                                 # data/panel.parquet, data/unverified.parquet
+python src/b01_score_ai.py --detector fakespot --dataset panel
+python src/b01_score_ai.py --detector fakespot --dataset unverified
+python src/b02_build_variables.py --detector fakespot --dataset panel
+python src/b02_build_variables.py --detector fakespot --dataset unverified
+python src/b04_extra_analysis.py                              # pooled H1a + panel H3
+
+# robustness: second detector on the main sample
+python src/b01_score_ai.py --detector hc3
 ```
+
+Scores already in `results/scores/` are skipped, so a re-run only scores
+what is missing.
 
 Every setting (category, dates, sample size, seed, minimum words) lives in
 `src/config.py`. Raw and processed data stay in `data/` and are not

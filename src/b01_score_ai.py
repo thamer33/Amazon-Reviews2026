@@ -28,6 +28,7 @@ Usage:
     python src/b01_score_ai.py --detector fakespot
     python src/b01_score_ai.py --detector fakespot --limit 2000   # quick test
     python src/b01_score_ai.py --detector hc3
+    python src/b01_score_ai.py --detector fakespot --dataset panel
 """
 
 import argparse
@@ -35,7 +36,7 @@ import re
 
 import pandas as pd
 
-from config import MIN_WORDS, RESULTS, SAMPLE_FILE, SEED
+from config import DATASETS, MIN_WORDS, RESULTS, SEED, tag
 from io_utils import load_table, save_table
 
 DETECTORS = {
@@ -67,6 +68,7 @@ def find_ai_label(id2label):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--detector", choices=DETECTORS, default="fakespot")
+    ap.add_argument("--dataset", choices=DATASETS, default="sample")
     ap.add_argument("--limit", type=int, default=None, help="score only N reviews")
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--save-every", type=int, default=5000)
@@ -78,9 +80,9 @@ def main():
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     model_id = DETECTORS[args.detector]
-    out_path = RESULTS / "scores" / f"b_scores_{args.detector}.parquet"
+    out_path = RESULTS / "scores" / f"b_scores_{args.detector}{tag(args.dataset)}.parquet"
 
-    df = load_table(SAMPLE_FILE)
+    df = load_table(DATASETS[args.dataset])
     df["n_words"] = df["text"].str.split().str.len()
     todo = df.loc[df["n_words"] >= MIN_WORDS, ["review_id", "text"]]
     if args.limit:

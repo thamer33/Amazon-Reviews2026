@@ -20,7 +20,8 @@ Models (H1, dependent variable = helpful_vote):
 
 Controls: log_words, rating, rating_extremity, verified, has_photo,
 title_words, log_rating_number. Standard errors are clustered by
-product. Product fixed effects are not used: most products have only one
+product. Each model is checked for convergence and a positive
+dispersion (see models.nb_fit). Product fixed effects are not used: most products have only one
 review in the sample.
 
 ai_score is rescaled to 0..10 (units of 0.1), so an IRR reads as the
@@ -42,36 +43,9 @@ from scipy import stats
 
 from config import CHATGPT_DATE, DATA, RESULTS
 from io_utils import load_table
+from models import CONTROLS, run_nb_specs, within_reviewer
 
-CONTROLS = ("log_words + rating + rating_extremity + verified + has_photo"
-            " + title_words + log_rating_number")
 SENSITIVITY_END = "2023-03-31"
-
-
-def nb_fit(formula, df):
-    """Negative binomial (NB2) with product-clustered standard errors."""
-    d = df.dropna(subset=["log_rating_number"]).copy()
-    groups = pd.factorize(d["parent_asin"])[0]
-    model = smf.negativebinomial(formula, data=d)
-    res = model.fit(disp=0, maxiter=200, cov_type="cluster",
-                    cov_kwds={"groups": groups})
-    return res, len(d)
-
-
-def irr_table(res, name, n):
-    ci = res.conf_int()
-    out = pd.DataFrame({
-        "model": name,
-        "term": res.params.index,
-        "coef": res.params.values,
-        "irr": np.exp(res.params.values),
-        "irr_low": np.exp(ci[0].values),
-        "irr_high": np.exp(ci[1].values),
-        "p_value": res.pvalues.values,
-        "n": n,
-    })
-    keep = ~out["term"].str.startswith("C(month)")
-    return out[keep]
 
 
 def main():
@@ -89,18 +63,7 @@ def main():
         "M4_until_2023_03": (f"helpful_vote ~ ai10 + {CONTROLS} + log_age",
                              df[df["date"] < pd.Timestamp(SENSITIVITY_END) + pd.Timedelta(days=1)]),
     }
-    tables = []
-    for name, (formula, data) in specs.items():
-        try:
-            res, n = nb_fit(formula, data)
-            tables.append(irr_table(res, name, n))
-            row = tables[-1].query("term == 'ai10'").iloc[0]
-            print(f"{name}: IRR(ai +0.1) = {row.irr:.3f} "
-                  f"[{row.irr_low:.3f}, {row.irr_high:.3f}], p = {row.p_value:.3g}, n = {n:,}")
-        except Exception as e:  # report and keep going with the other models
-            print(f"{name}: FAILED ({type(e).__name__}: {e})")
-    if tables:
-        pd.concat(tables).round(4).to_csv(RESULTS / "b_nb_models.csv", index=False)
+    run_nb_specs(specs, RESULTS / "b_nb_models.csv")
 
     # ---- H2: rating ----------------------------------------------------------
     d = df.dropna(subset=["log_rating_number"])
@@ -120,21 +83,7 @@ def main():
 
     # ---- within-reviewer before vs after ChatGPT ----------------------------
     both = df[df["user_both_periods"] == 1]
-    cols = ["n_words", "root_ttr", "ai_score", "rating"]
-    per_user = both.groupby(["user_id", "post_chatgpt"])[cols].mean().unstack()
-    rows = []
-    for c in cols:
-        pre, post = per_user[(c, 0)], per_user[(c, 1)]
-        ok = pre.notna() & post.notna()
-        diff = post[ok] - pre[ok]
-        try:
-            p = stats.wilcoxon(diff).pvalue if ok.sum() > 10 else np.nan
-        except ValueError:  # e.g. all differences are zero
-            p = np.nan
-        rows.append({"variable": c, "users": int(ok.sum()),
-                     "mean_before": pre[ok].mean(), "mean_after": post[ok].mean(),
-                     "mean_change": diff.mean(), "wilcoxon_p": p})
-    within = pd.DataFrame(rows)
+    within = within_reviewer(df, ["n_words", "mattr", "ai_score", "ai_flag", "rating"])
     within.round(4).to_csv(RESULTS / "b_within_reviewer.csv", index=False)
     print("\nWithin-reviewer (same users before vs after):\n" + within.round(4).to_string(index=False))
 
