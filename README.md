@@ -24,11 +24,14 @@ python src/s02_build_sample.py    # builds data/sample.parquet
 python src/b01_score_ai.py --detector fakespot --limit 2000   # quick test
 python src/b01_score_ai.py --detector fakespot                # full run (resumable)
 python src/b02_build_variables.py --detector fakespot
+python src/b03_analysis.py                                    # regressions + figures
 ```
 
 Every setting (category, dates, sample size, seed, minimum words) lives in
 `src/config.py`. Raw and processed data stay in `data/` and are not
-committed. Sample logs and result tables are written to `results/`.
+committed. Sample logs, detector scores (`results/scores/`) and result
+tables are written to `results/` and committed, so they survive the end of
+a cloud session.
 
 Step-by-step notes for sub-problem B: `docs/subproblem_B_steps.md`.
 

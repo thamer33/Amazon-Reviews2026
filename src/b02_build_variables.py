@@ -60,7 +60,7 @@ def main():
 
     df = load_table(SAMPLE_FILE)
     meta = load_table(META_FILE)
-    scores = load_table(DATA / f"b_scores_{args.detector}.parquet")
+    scores = load_table(RESULTS / "scores" / f"b_scores_{args.detector}.parquet")
 
     df["n_words"] = df["text"].str.split().str.len()
     df = df[df["n_words"] >= MIN_WORDS].merge(scores, on="review_id", how="inner")

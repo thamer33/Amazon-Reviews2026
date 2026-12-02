@@ -16,7 +16,13 @@ detectors are unreliable on short text. The score is the model's
 probability that the text is AI-written (0..1).
 
 Progress is saved every --save-every reviews, so a stopped run resumes
-where it left off.
+where it left off. Scores are small (review_id + score), so they are
+saved in results/scores/ and committed to git: cloud sessions lose
+data/ when they end, and the sample itself can be rebuilt from the
+fixed seed.
+
+--limit N scores a random N reviews (fixed seed), not the first N, so a
+test run is representative of the whole sample.
 
 Usage:
     python src/b01_score_ai.py --detector fakespot
@@ -29,7 +35,7 @@ import re
 
 import pandas as pd
 
-from config import DATA, MIN_WORDS, SAMPLE_FILE
+from config import MIN_WORDS, RESULTS, SAMPLE_FILE, SEED
 from io_utils import load_table, save_table
 
 DETECTORS = {
@@ -72,13 +78,13 @@ def main():
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     model_id = DETECTORS[args.detector]
-    out_path = DATA / f"b_scores_{args.detector}.parquet"
+    out_path = RESULTS / "scores" / f"b_scores_{args.detector}.parquet"
 
     df = load_table(SAMPLE_FILE)
     df["n_words"] = df["text"].str.split().str.len()
     todo = df.loc[df["n_words"] >= MIN_WORDS, ["review_id", "text"]]
     if args.limit:
-        todo = todo.head(args.limit)
+        todo = todo.sample(n=min(args.limit, len(todo)), random_state=SEED)
 
     done = load_table(out_path) if out_path.exists() else pd.DataFrame(
         columns=["review_id", "ai_score"])
