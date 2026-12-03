@@ -1,0 +1,17 @@
+detector,model,effect,estimate,low,high,p_value,n
+fakespot,M1_base,IRR per +0.1,0.9788,0.9611,0.9969,0.0219,54448
+fakespot,M2_month_fe,IRR per +0.1,0.9801,0.9627,0.9977,0.0272,54448
+fakespot,M4_until_2023_03,IRR per +0.1,0.978,0.9559,1.0005,0.0549,45628
+fakespot,M8a_verified_only,IRR per +0.1,0.9749,0.9595,0.9906,0.0018,45629
+fakespot,M8b_unverified_only,IRR per +0.1,0.9871,0.9438,1.0324,0.5697,8819
+fakespot,H2_rating_ols,stars per +0.1,0.0174,0.0097,0.0251,0.0,54448
+fakespot,share_flagged_before,share,0.0288,,,,37961
+fakespot,share_flagged_after,share,0.0438,,,,16487
+hc3,M1_base,IRR per +0.1,0.9691,0.9601,0.9781,0.0,54448
+hc3,M2_month_fe,IRR per +0.1,0.9685,0.9596,0.9775,0.0,54448
+hc3,M4_until_2023_03,IRR per +0.1,0.9691,0.9592,0.979,0.0,45628
+hc3,M8a_verified_only,IRR per +0.1,0.9746,0.9647,0.9846,0.0,45629
+hc3,M8b_unverified_only,IRR per +0.1,0.9581,0.9382,0.9784,0.0001,8819
+hc3,H2_rating_ols,stars per +0.1,0.0369,0.0327,0.041,0.0,54448
+hc3,share_flagged_before,share,0.0943,,,,37961
+hc3,share_flagged_after,share,0.1066,,,,16487
