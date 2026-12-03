@@ -1,0 +1,10 @@
+{
+  "reviews_compared": 54448,
+  "pearson_r": 0.20690354680627548,
+  "spearman_rho": 0.3721942570500323,
+  "share_flagged_fakespot": 0.033371290038201586,
+  "share_flagged_hc3": 0.09802012929767852,
+  "flag_agreement": 0.8887378783426388,
+  "cohens_kappa": 0.10882865200291289,
+  "both_flagged": 548
+}
