@@ -1,0 +1,9 @@
+,before_chatgpt,after_chatgpt
+ai_score,0.0489,0.0578
+ai_flag,0.0291,0.0367
+helpful_vote,1.5857,1.1092
+rating,4.0087,4.042
+n_words,76.0508,74.6255
+mattr,0.8879,0.8875
+verified,0.7607,0.7119
+has_photo,0.2112,0.2095
