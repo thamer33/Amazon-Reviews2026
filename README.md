@@ -28,6 +28,7 @@ python src/b03_analysis.py                                    # regressions + fi
 
 # sub-problem B, extra samples (H1a power, H3 panel)
 python src/s03_build_extra.py                                 # data/panel.parquet, data/unverified.parquet
+python src/s04_export_for_a.py                                # CSV files for Student A in exports/
 python src/b01_score_ai.py --detector fakespot --dataset panel
 python src/b01_score_ai.py --detector fakespot --dataset unverified
 python src/b02_build_variables.py --detector fakespot --dataset panel

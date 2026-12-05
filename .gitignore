@@ -6,3 +6,6 @@ data/*
 __pycache__/
 .venv/
 .ipynb_checkpoints/
+
+# exported CSVs for Student A (shared via the data-export branch)
+exports/
