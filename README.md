@@ -37,6 +37,7 @@ python src/b04_extra_analysis.py                              # pooled H1a + pan
 # robustness: second detector on the main sample
 python src/b01_score_ai.py --detector hc3
 python src/b05_robustness.py                                  # both detectors side by side
+python src/b06_style_placebo.py                               # AI use or writing style? (placebo + style controls)
 ```
 
 Scores already in `results/scores/` are skipped, so a re-run only scores
