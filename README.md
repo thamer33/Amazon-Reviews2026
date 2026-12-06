@@ -50,7 +50,8 @@ committed. Sample logs, detector scores (`results/scores/`) and result
 tables are written to `results/` and committed, so they survive the end of
 a cloud session.
 
-Step-by-step notes for sub-problem B: `docs/subproblem_B_steps.md`.
+Start here: `CLAUDE.md` (project story, who owns what, working rules).
+Sub-problem A plan: `docs/subproblem_A_plan.md`. Sub-problem B notes: `docs/subproblem_B_steps.md`.
 
 ## Project structure
 
@@ -60,7 +61,11 @@ Step-by-step notes for sub-problem B: `docs/subproblem_B_steps.md`.
 ├── docs/          # method notes
 ├── notebooks/     # exploration notebooks
 ├── src/           # pipeline scripts (s* = shared, b* = sub-problem B)
-├── results/       # tables, figures, sample logs
+│   └── a/         # sub-problem A scripts (Lama)
+├── results/       # tables, figures, sample logs (b_* = B)
+│   ├── a/         # sub-problem A results
+│   └── scores/    # detector scores per review
+├── CLAUDE.md      # read first: story, roles, rules
 ├── requirements.txt
 └── README.md
 ```
