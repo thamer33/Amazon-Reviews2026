@@ -1,0 +1,8 @@
+generator,kept,markdown formatting,preamble (here is…),refusal / AI talk,too long,too short,total
+Qwen-7B,380,0,0,0,0,20,400
+Llama-8B,398,0,2,0,0,0,400
+GPT-5.4-mini,194,1,0,0,0,0,195
+Claude Haiku 5.5,200,0,0,0,0,0,200
+Qwen-1.5B (pilot),535,7,2,22,28,6,600
+SmolLM2 (pilot),504,1,42,2,5,46,600
+TinyLlama (pilot),67,6,5,1,220,1,300

@@ -1,0 +1,37 @@
+labeller,label,reason,n
+lama,AI,too much info,4
+lama,AI,lists,3
+lama,AI,fluent,1
+lama,AI,wordy,1
+lama,AI,tldr,1
+lama,unsure,vague,12
+lama,unsure,personal,10
+lama,unsure,generic,7
+lama,unsure,ad-like,6
+lama,unsure,too much info,6
+lama,unsure,wordy,5
+lama,unsure,lists,5
+lama,unsure,contradictory,4
+lama,human,personal,37
+lama,human,negative,21
+lama,human,everyday language,19
+lama,human,specific,14
+lama,human,spacing,10
+lama,human,product description,4
+lama,human,praise,4
+lama,human,typos,3
+thamer,AI,formal writing,20
+thamer,AI,list of adjectives,10
+thamer,AI,exaggeration,5
+thamer,AI,no personal details,2
+thamer,AI,more organized,2
+thamer,AI,marketing words,1
+thamer,unsure,mixed signals,23
+thamer,human,general writing,42
+thamer,human,general speaking,41
+thamer,human,personal experience,35
+thamer,human,incorrect spelling,9
+thamer,human,"slang, general sentences",5
+thamer,human,typo error,1
+thamer,human,gernral writing,1
+thamer,human,too much writing,1

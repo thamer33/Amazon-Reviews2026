@@ -1,0 +1,53 @@
+{
+  "desklib": {
+    "threshold_1pct": 0.9894685357809067,
+    "default_cutoff": 0.5,
+    "test_human_fpr_at_thr": 0.007692307692307693,
+    "test_human_fpr_at_default": 0.23692307692307693,
+    "tpr_mean_families_at_1pct": 0.3080288461538462,
+    "placebo_fpr_1pct": 0.0061023328280710295,
+    "post_flag_1pct": 0.011662615590090472,
+    "tpr_mean_1pct": 0.3080288461538462,
+    "corrected_post_share_1pct": 0.01841601355499364,
+    "placebo_fpr_default": 0.24319253944722913,
+    "post_flag_default": 0.25927283531582823,
+    "tpr_mean_default": 0.8449198717948718,
+    "corrected_post_share_default": 0.02672355900115379,
+    "corr_rating_pre": 0.13743196583483078,
+    "corr_loglen_pre": -0.34256122792110355
+  },
+  "binoculars": {
+    "threshold_1pct": -0.8275365370512009,
+    "default_cutoff": -0.8536,
+    "test_human_fpr_at_thr": 0.015384615384615385,
+    "test_human_fpr_at_default": 0.03461538461538462,
+    "tpr_mean_families_at_1pct": 0.05963141025641026,
+    "placebo_fpr_1pct": 0.016749781145751128,
+    "post_flag_1pct": 0.012143090265326523,
+    "tpr_mean_1pct": 0.05963141025641026,
+    "corrected_post_share_1pct": 0.0,
+    "placebo_fpr_default": 0.02790516316765379,
+    "post_flag_default": 0.024476173573588052,
+    "tpr_mean_default": 0.0955128205128205,
+    "corrected_post_share_default": 0.0,
+    "corr_rating_pre": 0.03736392203566154,
+    "corr_loglen_pre": 0.07497812305447303
+  },
+  "fast_detectgpt": {
+    "threshold_1pct": 1.3135718262195577,
+    "default_cutoff": null,
+    "test_human_fpr_at_thr": 0.016153846153846154,
+    "test_human_fpr_at_default": null,
+    "tpr_mean_families_at_1pct": 0.050128205128205136,
+    "placebo_fpr_1pct": 0.013797996932005417,
+    "post_flag_1pct": 0.01188779295568255,
+    "tpr_mean_1pct": 0.050128205128205136,
+    "corrected_post_share_1pct": 0.0,
+    "corr_rating_pre": 0.05053136140124098,
+    "corr_loglen_pre": -0.09851338677693286
+  },
+  "ours_same_subsample": {
+    "placebo_fpr": 0.010045132066289753,
+    "post_flag": 0.016039217266363592
+  }
+}

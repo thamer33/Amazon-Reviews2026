@@ -1,0 +1,602 @@
+\documentclass[conference]{IEEEtran}
+% IS-696 E-Business Strategies -- joint paper (Sub-problem A: Lama; Sub-problem B: Thamer)
+% Draft of 11 Dec 2026: Introduction, Related Work, Data, Methodology.
+% Lines starting with "% TODO" mark numbers or choices still to confirm.
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes}
+\usepackage{url}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{How Much of Amazon Is Written by AI, and Does It Matter?\\
+Validated Detection, Prevalence and Helpfulness of AI-Written Reviews after ChatGPT}
+
+\author{
+\IEEEauthorblockN{Lama Dajam}
+\IEEEauthorblockA{\textit{Department of Information Systems} \\
+\textit{King Saud University}\\
+Riyadh, Saudi Arabia}
+\and
+\IEEEauthorblockN{Thamer Alamoudi}
+\IEEEauthorblockA{\textit{Department of Information Systems} \\
+\textit{King Saud University}\\
+Riyadh, Saudi Arabia}
+}
+% TODO: confirm department name and add emails if the course template asks for them.
+
+\maketitle
+
+\begin{abstract}
+Since the public release of ChatGPT on 30 November 2022, anyone can produce a fluent product review in seconds. Platforms, regulators and shoppers need to know how much of the review stream is now machine-written and whether it changes what shoppers find helpful, yet existing estimates rely on off-the-shelf detectors that were never validated on platform text. This paper studies 9.08 million Amazon reviews in the Beauty \& Personal Care category from January 2021 to September 2023, extended with a hand-collected 2026 snapshot. Sub-problem A builds a detector trained on pairs of pre-ChatGPT human reviews and matched AI-written twins, validates it on a pre-ChatGPT placebo and on 200 blind hand-labelled reviews, and estimates the monthly AI share with error-corrected and corpus-level estimators. Sub-problem B uses the validated score to test whether AI-written reviews earn fewer helpful votes and carry higher ratings, separating the effect of AI authorship from that of an AI-like writing style with a pre-ChatGPT placebo. Twins come from four model families (Qwen, Llama, GPT and Claude). On a family it never saw in training, the detector catches 86\% of AI-written reviews at a 1\% false-positive rate, against 20--75\% for Fakespot, 18--54\% for a DeBERTa detector trained on a public benchmark, 2--10\% for HC3 and 2--10\% for two zero-shot detectors. Its errors do not depend on review length or rating. Corrected for both error rates, AI-written reviews make up 0.86\% (95\% CI 0.57--1.11\%) of post-ChatGPT reviews of 30 or more words, close to zero until January 2023 and about 2\% by mid-2023; a detector-free mixture estimate shows the same rise. The detector misses most reviews that GPT merely polishes, so these figures are a lower bound for AI-assisted text. \todo{Thamer: one or two sentences with B's headline results.}
+\end{abstract}
+
+\begin{IEEEkeywords}
+online reviews, generative AI, AI-text detection, review helpfulness, prevalence estimation, e-commerce, Amazon
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+Online reviews are one of the main ways e-commerce platforms reduce the information gap between sellers and buyers. Shoppers read them before they buy, platforms rank products and reviews with them, and a large literature in information systems links review content to helpfulness and sales \cite{mudambi2010,forman2008,yin2014}. Their value rests on one assumption: that a review reports the experience of a real customer, in that customer's own words.
+
+Generative large language models (LLMs) weaken that assumption. After ChatGPT was released on 30 November 2022, writing a polished, plausible review became nearly free. Some of this use is harmless, for example a genuine customer asking a model to tidy up a rough draft. Some is not, for example a seller generating dozens of five-star reviews for a product nobody has used. In both cases the text a shopper reads no longer carries the same signal of effort and personal experience. Regulators have reacted: the U.S. Federal Trade Commission's 2024 rule on consumer reviews explicitly bans fake reviews, including AI-generated ones \cite{ftc2024}. Industry scans suggest the problem is real but modest, with about 3\% of front-page Amazon reviews and about 5\% in beauty and wellness flagged as AI-generated \cite{pangram2025}.
+
+These figures, and most academic estimates, share a weakness. They come from off-the-shelf AI-text detectors, trained on essays, news or question answering, and applied to short, informal product reviews without checking how often they flag reviews written before generative AI existed. Detectors are known to degrade outside their training domain, to over-flag short or formulaic text and the writing of non-native speakers, and to miss text that a model has only paraphrased \cite{wu2025survey,liang2023bias,krishna2023}. In a preliminary analysis of our own sample, two widely used detectors (Fakespot and HC3) flagged 2.9\% and 9.4\% of reviews written \emph{before} ChatGPT, and they agreed poorly on which reviews were AI-written (Cohen's $\kappa = 0.11$). A prevalence estimate built on such scores mixes real AI use with detector error, and any downstream estimate of how AI reviews affect shoppers inherits that error.
+
+This matters for consequences as much as for measurement. Studies that link AI-detected reviews to lower perceived usefulness \cite{knight2025} cannot tell whether readers react to AI authorship or to a polished, generic writing style that humans also produce. Our own first results show the distinction is not academic: the helpful-vote penalty attached to AI-like reviews on Amazon is the same size before and after ChatGPT, which points to style rather than authorship.
+
+We therefore ask one overall question: \emph{how much AI-written text entered Amazon reviews after ChatGPT, and what does it change for shoppers?} We split it into two linked sub-problems.
+
+\textbf{Sub-problem A (detection and prevalence).} Can AI-written reviews be detected reliably on the platform's own text, and how did their share change over time?
+\begin{itemize}
+\item RQ-A1: How accurate is a detector trained on paired same-platform reviews, compared with off-the-shelf detectors?
+\item RQ-A2: What is the monthly share of AI-written reviews from January 2021 to September 2023, and how does it compare with a 2026 snapshot?
+\item RQ-A3: Which reviews and reviewers (verified status, length, rating, new versus returning reviewers) drive the change?
+\end{itemize}
+
+\textbf{Sub-problem B (consequences).} Do AI-written reviews earn fewer helpful votes and carry higher ratings?
+\begin{itemize}
+\item H1: A higher AI score is associated with fewer helpful votes. H1a: The penalty differs between verified and unverified purchases.
+\item H2: A higher AI score is associated with a higher star rating.
+\item H3: Reviewers active both before and after ChatGPT write more AI-like reviews after it.
+\end{itemize}
+
+The two parts depend on each other. A supplies a validated, calibrated AI score for every review in the shared sample, replacing the unvalidated scores B started with. B supplies the outcomes that make detection matter and a placebo design that tests any detector.
+
+The paper makes three contributions. First, it proposes a detection design built from the platform's own history: reviews written before ChatGPT are human by construction, so they can be paired with AI-written twins that share product, star rating and length, which removes the shortcuts a detector could otherwise learn. Second, it estimates the AI share of a large review stream with explicit correction for detector error, checked against a pre-ChatGPT placebo and blind human labels, rather than reporting raw flag rates. Third, it carries that validated measure into the consequence models and uses the pre-ChatGPT period to separate the effect of AI authorship from that of AI-like style.
+
+The rest of the paper is organised as follows. Section~\ref{sec:related} reviews related work and states the research gap. Section~\ref{sec:data} describes the data. Section~\ref{sec:method} presents the methodology for both sub-problems. \todo{Sections on results, discussion and conclusion follow.}
+
+%=====================================================================
+\section{Related Work}
+\label{sec:related}
+%=====================================================================
+
+Our question sits where five streams of work meet: review helpfulness, fake-review detection, machine-generated text detection, corpus-level measurement of AI content, and recent work on AI-written reviews themselves.
+
+\subsection{Online reviews, helpfulness and signaling}
+
+Helpfulness votes are the platform's own measure of how useful readers find a review. Mudambi and Schuff \cite{mudambi2010} show on Amazon that review depth and rating extremity predict helpfulness and that the effects differ between search and experience goods. Forman et al. \cite{forman2008} find that reviews whose authors disclose identity information are rated more helpful and are linked to higher sales, and Yin et al. \cite{yin2014} show that the emotional content of a review, not just its valence, shapes perceived helpfulness. Two theories explain these patterns. Signaling theory \cite{spence1973} treats a costly action as a credible signal of hidden quality; a long, specific review is costly to write and so signals real experience. The elaboration likelihood model \cite{petty1986} predicts that readers who process a review carefully respond to argument quality, while hurried readers rely on cues such as length, polish and star rating. Generative AI disrupts both mechanisms: it makes length and polish nearly free, so they stop being costly signals, and it can produce surface cues that look like careful argument. Whether readers notice, and whether they reward or penalise such text, is an open empirical question.
+
+\subsection{Fake reviews and their detection}
+
+Before LLMs, the main threat to review integrity was the paid or fabricated review. Jindal and Liu \cite{jindal2008} introduced opinion-spam detection on Amazon, and Ott et al. \cite{ott2011} built a gold-standard set of deceptive hotel reviews and showed that classifiers beat human judges at spotting them. Economic studies measured the scale and incentives of review fraud: Luca and Zervas \cite{luca2016} estimate that about 16\% of Yelp reviews are filtered as suspicious and that fraud rises when a business's reputation weakens, and He et al. \cite{he2022} document a large market in which sellers buy Amazon reviews, temporarily raising ratings and sales. Salminen et al. \cite{salminen2022} were among the first to generate fake product reviews with a language model (GPT-2) and show that a fine-tuned classifier detects them far better than people do. This stream provides the motivation and the tools, but it predates instruction-tuned LLMs and evaluates detectors on synthetic test sets rather than on a live review stream.
+
+\subsection{Detecting machine-generated text}
+
+Detectors of LLM text fall into two families \cite{wu2025survey}. Supervised detectors fine-tune a pretrained encoder such as RoBERTa \cite{liu2019roberta} on labelled human and machine text; the HC3 detector \cite{guo2023hc3}, trained on human and ChatGPT answers to the same questions, and the Fakespot detector \cite{fakespot2025}, trained on a mix of public corpora, are widely used examples. Zero-shot detectors need no labelled data and use the probability a language model assigns to the text: DetectGPT \cite{mitchell2023} uses the curvature of the log-probability, Fast-DetectGPT \cite{bao2024} makes this cheap, and Binoculars \cite{hans2024} compares the perplexities of two related models. Both families work well in their own domain but lose accuracy when text, length or generator changes. Paraphrasing defeats many detectors \cite{krishna2023}, the RAID benchmark shows large drops under domain shift and simple attacks \cite{dugan2024}, and detectors are biased against non-native English writers \cite{liang2023bias}. Product reviews are a hard case on all counts: they are short, informal, formulaic and often written by non-native speakers, and the most common real use of AI in them is probably rewriting rather than writing from scratch.
+
+\subsection{Measuring AI content at the corpus level}
+
+When the goal is a share rather than a verdict on each text, classifying every document and counting flags is biased, because even a small false-positive rate is large relative to a small true share. Epidemiology solved the same problem for screening tests: the Rogan--Gladen estimator \cite{rogan1978} corrects an observed positive rate using the test's sensitivity and specificity. Liang et al. \cite{liang2024monitoring} propose a distributional alternative for LLM text: they model a corpus as a mixture of a human and an AI word-frequency distribution and estimate the mixing weight by maximum likelihood, without labelling any single document. Applied to peer reviews of AI conferences, it estimates that roughly 7--17\% of the text in peer reviews was substantially modified by LLMs after ChatGPT. To our knowledge neither approach has been applied to a large product-review stream.
+
+\subsection{AI-written reviews and consumers}
+
+Work on AI-written reviews specifically is recent. In a lab setting, Kov\'acs \cite{kovacs2024} shows that people cannot reliably tell GPT-4 reviews from human ones. Using field data, Knight et al. \cite{knight2025} find that reviews flagged by an off-the-shelf detector receive lower usefulness ratings, and that much of the penalty attaches to reviews that readers \emph{perceive} as AI-written rather than to actual AI use. Industry scans estimate that about 3\% of front-page Amazon reviews are AI-generated, skewing toward five stars \cite{pangram2025}. These studies show the topic matters, but they rely on proprietary or off-the-shelf detectors without validation on pre-ChatGPT platform text, cover a narrow slice of reviews, and do not trace prevalence over time.
+
+\subsection{Research gap}
+
+Table~\ref{tab:gap} summarises the streams and what each leaves open. Three gaps follow. A \emph{measurement gap}: no study has estimated the AI share of a full review stream over time with a detector validated on that platform's own pre-ChatGPT text and corrected for its error. A \emph{consequences gap}: estimates of how AI reviews affect helpfulness and ratings use the same unvalidated scores, so they may capture a writing style rather than AI authorship. A \emph{link gap}: no study carries detector error from the measurement step into the consequence estimates. Sub-problem A addresses the first, Sub-problem B the second, and combining them addresses the third.
+
+\begin{table*}[t]
+\centering
+\caption{Related work and what it leaves open for our question}
+\label{tab:gap}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Stream & Key work & What it shows & Limitation for our question \\
+\midrule
+Review helpfulness & Mudambi \& Schuff \cite{mudambi2010}; Forman et al. \cite{forman2008}; Yin et al. \cite{yin2014} & Depth, extremity, identity and emotion drive helpfulness & Predates generative AI \\
+Fake reviews & Ott et al. \cite{ott2011}; Luca \& Zervas \cite{luca2016}; He et al. \cite{he2022}; Salminen et al. \cite{salminen2022} & Fraud is common and responds to incentives; classifiers beat humans & Pre-LLM generators; synthetic test sets \\
+AI-text detection & HC3 \cite{guo2023hc3}; DetectGPT \cite{mitchell2023}; Fast-DetectGPT \cite{bao2024}; Binoculars \cite{hans2024} & Supervised and zero-shot detectors work in domain & Drift out of domain; over-flag short, formulaic and non-native text \cite{liang2023bias,dugan2024} \\
+Corpus-level prevalence & Rogan \& Gladen \cite{rogan1978}; Liang et al. \cite{liang2024monitoring} & Shares can be estimated without trusting each flag & Not applied to product reviews \\
+AI reviews and consumers & Kov\'acs \cite{kovacs2024}; Knight et al. \cite{knight2025}; Pangram Labs \cite{pangram2025} & People cannot spot AI reviews; AI-flagged reviews seen as less useful; about 3\% of Amazon reviews AI & Lab setting or off-the-shelf detectors; no validation, no time series \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+%=====================================================================
+\section{Data}
+\label{sec:data}
+%=====================================================================
+
+\subsection{Corpus and study window}
+
+Both sub-problems use the Amazon Reviews 2023 corpus released by the McAuley Lab at UC San Diego \cite{hou2024}, category Beauty \& Personal Care. The category is large and review-driven, and industry scans report some of the highest AI-review rates in it \cite{pangram2025}. We keep reviews posted between 1 January 2021 and 30 September 2023, when the corpus ends: 9,084,957 reviews over 33 months. The public release of ChatGPT on 30 November 2022 splits the window into 23 months before and 10 months after. Because generative AI was not publicly available before that date, reviews posted before it serve as human ground truth throughout the paper. Fields used are the review text and title, star rating, helpful votes, verified-purchase flag, number of images, timestamp, and product and reviewer identifiers, joined with product metadata (title, price, number of ratings).
+
+\subsection{Shared sample}
+
+Cleaning removes reviews without text and exact duplicates (same reviewer, product and text). From the remaining reviews we draw a month-stratified random sample of about 4,500 reviews per month (seed 42), giving 148,158 reviews: 103,743 before ChatGPT and 44,415 after, across 68,997 products. Each review carries a sample weight equal to the inverse of its month's sampling fraction, so that weighted statistics represent the full corpus. Because detectors are unreliable on very short text, all detection and consequence analyses use the 54,448 sampled reviews with 30 or more words.
+
+\subsection{Additional samples}
+
+Two extra samples, drawn with the same seed, give B the power for two tests. An \emph{unverified booster} of 56,821 unverified-purchase reviews of 30 or more words, spread evenly over months, supports the verified-badge test (H1a); oversampling on an explanatory variable does not bias coefficients in models that condition on it. A \emph{reviewer panel} of 5,000 reviewers, drawn at random from the 114,721 who posted a review of 30 or more words both before and after ChatGPT, contributes up to 10 reviews per reviewer per period (20,921 reviews) and supports the within-reviewer test (H3).
+
+\subsection{Detector training data}
+
+The training material for A's detector comes from pre-ChatGPT reviews in the full corpus that are \emph{not} in the shared sample, so the detector is never evaluated on reviews it was trained on. We draw a random pool of 6,300 reviews of 30 or more words posted between January 2021 and October 2022, excluding every shared-sample review, and split it by product, so that no product appears in two parts: 2,000 reviews that receive AI twins, 1,300 test reviews used only as human negatives in evaluation, and 3,000 human validation reviews used only for calibration and for the decision threshold. A pilot pool of 1,600 pre-ChatGPT reviews and their twins, built the same way, is added to the training data. Section~\ref{sec:A-train} describes how the AI-written twins are generated.
+
+\subsection{2026 snapshot}
+
+Because the public corpus ends in September 2023, we add a small present-day snapshot to see whether the pattern continued. In December 2026 we saved by hand, through a normal browser session, the review pages of 50 best-selling Beauty \& Personal Care products on amazon.com (eight reviews per product, the platform's default ``top reviews'' order), and parsed the saved pages offline. No automated collection was used. The snapshot holds 400 reviews from U.S. customers, all marked as verified purchases, most of them posted in 2026; reviewer names are not stored. Because the reviews are selected by Amazon's ranking rather than at random, the snapshot is used to compare detector behaviour and as part of the hand-labelled validation set, not to estimate population prevalence. \todo{update if more pages are saved with the ``most recent'' order.}
+
+%=====================================================================
+\section{Methodology}
+\label{sec:method}
+%=====================================================================
+
+Fig.~\ref{fig:framework} shows how the two sub-problems fit together. A trains and validates a detector, then estimates prevalence; its calibrated score feeds B's models of helpful votes and ratings, and the pre-ChatGPT period is used as a placebo by both.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.75cm, text width=3.5cm, fill=#1},
+  box/.default=white,
+  arr/.style={-{Stealth[length=1.6mm]}, thick}]
+\node[box=gray!12, text width=7.6cm] (data) at (2.05,0) {Amazon Reviews 2023, Beauty \& Personal Care, Jan 2021--Sep 2023 (9.08M reviews)};
+\node[box=blue!8]   (pairs)  at (0,-1.25) {A: pre-ChatGPT human reviews + matched AI twins};
+\node[box=blue!8]   (det)    at (0,-2.45) {A: fine-tuned detector, calibrated};
+\node[box=blue!8]   (val)    at (0,-3.65) {A: validation (unseen LLM, placebo, 200 hand labels)};
+\node[box=blue!8]   (prev)   at (0,-4.85) {A: monthly prevalence (corrected + mixture)};
+\node[box=orange!10] (sample) at (4.1,-1.25) {Shared sample: 54,448 reviews of 30+ words};
+\node[box=orange!10] (models) at (4.1,-2.45) {B: helpful votes (NB), ratings (OLS), reviewer panel};
+\node[box=orange!10] (plac)   at (4.1,-3.65) {B: placebo, AI authorship vs AI-like style};
+\node[box=gray!12]   (snap)   at (4.1,-4.85) {2026 snapshot (400 hand-saved reviews)};
+\draw[arr] (data.south -| pairs) -- (pairs);
+\draw[arr] (data.south -| sample) -- (sample);
+\draw[arr] (pairs) -- (det);
+\draw[arr] (det) -- (val);
+\draw[arr] (val) -- (prev);
+\draw[arr] (sample) -- (models);
+\draw[arr] (models) -- (plac);
+\draw[arr] (det.east) -- node[above, font=\tiny]{AI score} (models.west);
+\draw[arr, dashed] (snap.west) -- (prev.east);
+\draw[arr, dashed] (snap.north west) -- (val.south east);
+\end{tikzpicture}
+\caption{Overview of the study. Blue: Sub-problem A (detection and prevalence). Orange: Sub-problem B (consequences). Dashed arrows mark the 2026 snapshot's use in validation and in the present-day comparison.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Sub-problem A: paired training set}
+\label{sec:A-train}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=0.42cm,
+  st/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, text width=2.85cm, minimum height=1.25cm, fill=#1},
+  st/.default=blue!7,
+  arr/.style={-{Stealth[length=1.7mm]}, thick}]
+% row 1: building the detector
+\node[st=gray!12] (h)   {\textbf{Human reviews}\\pre-ChatGPT, Jan 2021--Oct 2022, outside the shared sample};
+\node[st, right=of h]    (g)   {\textbf{AI twin generation}\\3 modes: scratch, rewrite, notes\\Qwen, Llama, GPT, Claude};
+\node[st, right=of g]    (q)   {\textbf{Quality filters}\\match human and AI on star rating and length};
+\node[st, right=of q]    (p)   {\textbf{Paired training set}\\same product, rating and length per pair};
+\node[st, right=of p]    (d)   {\textbf{Detectors}\\fine-tuned RoBERTa; stylometric LR; Fakespot; HC3; zero-shot};
+% row 2: validating and using it
+\node[st=orange!10, below=0.75cm of d] (e) {\textbf{Four tests}\\leave-one-family-out; pre-ChatGPT placebo; length/rating/verified; 200 blind labels};
+\node[st, left=of e]     (c)   {\textbf{Calibration}\\isotonic scores; threshold at 1\% false positives};
+\node[st, left=of c]     (s)   {\textbf{Scoring}\\54,448 shared-sample reviews and the 2026 snapshot};
+\node[st, left=of s]     (v)   {\textbf{Prevalence}\\Rogan--Gladen and Liang mixture; bootstrap 95\% CIs};
+\node[st=green!10, left=of v] (b) {\textbf{To Sub-problem B}\\validated AI score for every review};
+\draw[arr] (h) -- (g); \draw[arr] (g) -- (q); \draw[arr] (q) -- (p); \draw[arr] (p) -- (d);
+\draw[arr] (d) -- (e); \draw[arr] (e) -- (c); \draw[arr] (c) -- (s); \draw[arr] (s) -- (v); \draw[arr] (v) -- (b);
+\end{tikzpicture}
+\caption{Sub-problem A step by step. Top row: building the detector from pre-ChatGPT human reviews and their AI-written twins. Bottom row (right to left): testing, calibrating and applying it, and handing the score to Sub-problem B. The prompts for the three generation modes are in Appendix~\ref{app:prompts}.}
+\label{fig:subA}
+\end{figure*}
+
+Fig.~\ref{fig:subA} summarises the steps of Sub-problem A.
+
+The core idea of A is to use the platform's own history as ground truth. Every review posted before 30 November 2022 is, with near certainty, written by a person. For each human review in the training pool we generate one AI-written \emph{twin} for the same product, with the same star rating and a target length equal to the human review's word count. Because each human and AI review share product, rating and length, the detector cannot separate them by sentiment, product type or length, which are the shortcuts that make off-the-shelf detectors flag long or highly rated human reviews.
+
+To cover the range of real AI use, each twin is produced in one of three modes (Table~\ref{tab:modes}; the exact prompts are in Appendix~\ref{app:prompts}). Writing from scratch reflects a fully fabricated review; rewriting reflects a genuine customer polishing a draft, which is probably the most common use and the hardest to detect; expanding from notes reflects a customer who supplies the content and lets the model supply the wording.
+
+\begin{table}[t]
+\centering
+\caption{Generation modes for the AI-written twins}
+\label{tab:modes}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\columnwidth}{@{}l>{\raggedright\arraybackslash}X r@{}}
+\toprule
+Mode & Input given to the LLM & Share \\
+\midrule
+Write from scratch & Product title, category, star rating, target word count & 40\% \\
+Rewrite & The human review, with an instruction to polish it & 40\% \\
+Expand from notes & 3--5 keywords taken from the human review, star rating, target length & 20\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Twins come from four model families, so that the detector does not learn the habits of a single model (Table~\ref{tab:generators}). Two are open models run locally at 4-bit precision with MLX, Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, with the sampling temperature drawn from $\{0.7, 0.85, 1.0\}$ for each batch and nucleus sampling at $p=0.95$. Two are small commercial models called through their providers' APIs with default sampling, GPT-5.4-mini (reasoning effort set to none) and Claude Haiku 5.5 (thinking off, low effort). The pilot's smaller open models (Qwen2.5-1.5B, SmolLM2-1.7B and TinyLlama-1.1B) add further variety to the training data. Each prompt is a single user message; no system message is used.
+
+Generated texts pass three quality filters before use: they must not refuse, mention being an AI or open with phrases such as ``here is'', must not contain formatting such as bold text, headings or bullet marks, and must fall within 50\% of the target length (and contain at least 20 words). The training set is then balanced so that, within each of five length bands and each star rating, it holds the same number of human and AI reviews; after balancing, the two sides have identical rating distributions.
+
+\begin{table}[t]
+\centering
+\caption{AI twins by model family (generated / kept after filters)}
+\label{tab:generators}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Family & Model & Twins \\
+\midrule
+Qwen & Qwen2.5-7B-Instruct (local) & 400 / 380 \\
+Llama & Llama-3.1-8B-Instruct (local) & 400 / 398 \\
+GPT & GPT-5.4-mini (API) & 195 / 194 \\
+Claude & Claude Haiku 5.5 (API) & 200 / 200 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Pilot, small open models}} \\
+Qwen & Qwen2.5-1.5B-Instruct & 600 / 535 \\
+SmolLM & SmolLM2-1.7B-Instruct & 600 / 504 \\
+TinyLlama & TinyLlama-1.1B-Chat & 300 / 67 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exploratory analysis of the training data}
+\label{sec:eda}
+
+Before training, we compared the 2,772 human originals with their AI twins on simple style measures (Fig.~\ref{fig:eda}; script \texttt{a20\_eda\_twins.py}). Rating and length were controlled by design: after balancing, both sides have the same star mix (14.0\%, 7.5\%, 9.6\%, 12.6\% and 56.3\% for one to five stars), and median length is close for the main families (42--52 words against 52 for humans). Style is not controlled, and it differs in consistent ways. Twins from every main family use a more varied vocabulary (median MATTR 0.85--0.87 against 0.81), more punctuation (14--20 marks per 100 words against 13), fewer first-person words (4.0--5.7 per 100 words against 6.3) and harder text (median Flesch reading ease 57--73 against 80).
+
+Word use separates the classes even more clearly. Fig.~\ref{fig:logodds} ranks words and two-word phrases by their log-odds ratio with an informative Dirichlet prior \cite{monroe2008}. ``Highly recommend'' appears in 24\% of AI twins but only 3\% of human reviews, ``perfect for'' in 15\% against 2\%, and ``for anyone'' in 10\% against 1\%. Human reviews lean on conversational function words instead (``I have'', ``so'', ``very'', ``it is'', ``because'', ``don't''). Table~\ref{tab:examples} shows matched pairs.
+
+Four further points matter for the detector:
+\begin{itemize}
+\item \emph{AI reviews sound like advertising.} Twins written from scratch or from notes add marketing-style praise and features taken from the product title that the customer never mentioned (Table~\ref{tab:examples}, rows 3--5).
+\item \emph{Rewrites are subtle.} Rewritten twins keep the customer's content and length (median length ratio 0.83--0.98 by family) but correct spelling, drop slang and dialect (``Y'all'', ``1st'') and remove repeated exclamation marks. This is why rewriting is the hardest mode to detect.
+\item \emph{Families differ.} GPT-5.4-mini and Claude Haiku 5.5 are closest to human text in readability (Flesch 72--73) and, for GPT, punctuation; Llama-3.1-8B writes the longest sentences and the hardest text (Flesch 57); Qwen2.5-7B writes the shortest twins (median 0.73--0.83 of the target length). A detector trained on one family may therefore miss another, which is what the leave-one-family-out test measures.
+\item \emph{Older small models fail in visible ways.} Quality filters removed 5\% of Qwen2.5-7B twins (all too short), under 1\% of Llama, GPT and Claude twins, but 16\% of SmolLM2 twins (mostly ``here is\ldots'' preambles and short outputs) and 78\% of TinyLlama twins (mostly far too long). Current commercial models produce clean, on-target text almost every time.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_eda_features.pdf}
+\caption{Style of human originals and AI twins by model family (training data only). Rating and length are matched by design; vocabulary diversity, punctuation, first-person use and readability are not, and differ consistently.}
+\label{fig:eda}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_logodds.pdf}
+\caption{Words and two-word phrases most over-represented in AI twins (left) and in human reviews (right), ranked by the $z$-score of the log-odds ratio with an informative Dirichlet prior \cite{monroe2008}. Terms appearing in fewer than 25 reviews are excluded.}
+\label{fig:logodds}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Matched human reviews and AI twins from the training data (trimmed to about 40 words; spelling as in the original)}
+\label{tab:examples}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Model, mode, stars & Human original & AI twin \\
+\midrule
+GPT-5.4-mini, rewrite, 2$\star$ (lace-front wig) & My 1st time wearing it! Now this unit was good when I put it on for a evening wedding. By the time for the reception it was all knotted up!! & My first time wearing it! It looked great at an evening wedding, but by the reception it was completely knotted up. \\
+Claude Haiku 5.5, rewrite, 5$\star$ (makeup sponges) & Y'all I am obsessed. These are the softest, bounciest blenders, that don't soak up a ton of product. This pack is a great value. & I'm obsessed with these! They're the softest, bounciest blenders, and they don't soak up much product. This pack is a great value. \\
+Claude Haiku 5.5, scratch, 1$\star$ (hair rollers) & These just did not work for me. I thought I would use one or two to give some added volume at my crown. But my hair just stuck and became hopelessly tangled. & Bought these hoping for bouncy curls, but they just slid right out of my hair and tangled everything. The grip is nowhere near as strong as advertised, and I ended up with a frizzy mess. Wouldn't recommend. \\
+GPT-5.4-mini, scratch, 5$\star$ (nail clipper) & if youre overweight have problems bending over to cut toenails these will help..i finally got to cut mine after 2 months they were long and thick.these were best investment ever\ldots & This nail clipper is sturdy, sharp, and easy to handle. The wide jaw opening makes trimming thick toenails much easier than regular clippers. It feels durable, cuts cleanly\ldots \\
+Qwen2.5-7B, notes, 5$\star$ (nail repair pens) & As long as you follow directions and file your nails you will start to see the difference. I try to do it at least 2x per day once in the morning and then once at night. & These Ariella Nail Repair Pens are a game changer! Follow the directions, file your nails first, and you'll see amazing results. Hydrates, repairs, and prevents yellowing and cracking. Highly recommend\ldots \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Sub-problem A: detectors}
+
+The main detector is RoBERTa-base \cite{liu2019roberta} fine-tuned as a binary classifier (human versus AI) on the paired training set, with texts truncated to 256 tokens. It is compared with six alternatives, each showing what one design choice buys:
+\begin{itemize}
+\item a logistic regression on stylometric features (word and sentence length, punctuation and exclamation rates, first-person share, function-word rates, Flesch reading ease and the moving-average type--token ratio, MATTR), which shows how much plain style separates the classes and doubles as an interpretable account of what the detector picks up;
+\item the off-the-shelf Fakespot detector \cite{fakespot2025}, B's primary detector in the first round;
+\item the off-the-shelf HC3 detector \cite{guo2023hc3}, B's robustness detector;
+\item a zero-shot detector, Fast-DetectGPT \cite{bao2024} in its analytic form with Qwen2.5-1.5B-Instruct as the scoring model, which needs no labelled data and so is independent of our training set; it is run on a 5,000-review subsample of the shared sample (2,500 before and 2,500 after ChatGPT) and on all twins.
+\item a recent off-the-shelf detector, a DeBERTa-v3-large classifier trained on the RAID benchmark (desklib, MIT licence) \cite{desklib2025}, which represents current general-purpose detectors trained on many modern LLMs; and
+\item a second zero-shot detector, Binoculars \cite{hans2024}, with Qwen2.5-1.5B as observer and Qwen2.5-1.5B-Instruct as performer, a pair small enough for a 16\,GB laptop.
+The last three are scored on the same texts: all twins, the human calibration and test reviews, and the 5,000-review subsample.
+\end{itemize}
+New twins are split by product into training (70\%), calibration (15\%) and in-family test (15\%) parts. The fine-tuned detector's scores are calibrated with isotonic regression on the 3,000 human validation reviews plus the calibration twins, so that a score can be read as the probability that a review is AI-written under the training mix. The decision threshold is the 99th percentile of the scores of the human validation reviews, i.e.\ a 1\% false-positive rate on pre-ChatGPT text that is not part of the shared sample. Off-the-shelf detectors are reported both at their usual 0.5 cut-off and at the same 1\% false-positive threshold.
+
+\subsection{Sub-problem A: evaluation}
+
+Every detector, including the off-the-shelf ones, is judged on the same four tests, so that the choice of detector for B rests on evidence rather than on which one gives the cleanest regression.
+
+\textit{1) Unseen-generator test.} For each of the four main families (Qwen, Llama, GPT, Claude), the detector is retrained without that family's twins and tested on all of them against the 1,300 test humans (leave-one-family-out). We report AUROC, the true-positive rate at a 1\% false-positive rate, and recall by generation mode. This estimates performance on a model the detector has never seen, which is the realistic case on Amazon. Fakespot, HC3 and the zero-shot detector, which were not trained on our data, are scored on the same twins and test humans for each family.
+
+\textit{2) Pre-ChatGPT placebo.} The share of pre-ChatGPT reviews in the shared sample that each detector flags. These reviews are human by construction, so the share is the false-positive rate on real Amazon text. The monthly placebo series should also be flat; a detector whose flag rate rises before ChatGPT existed is reacting to something other than AI use.
+
+\textit{3) Robustness.} False-positive rate by review length (30--60, 60--150 and over 150 words), star rating and verified status, and the correlation of each detector's score with rating and log length on pre-ChatGPT reviews. A detector whose errors follow length or rating can create a spurious link with helpful votes or stars in B's models.
+
+\textit{4) Blind hand labels.} Agreement of each detector with human judgement on 200 reviews (Section~\ref{sec:labels}).
+
+\subsection{Sub-problem A: hand-labelled validation set}
+\label{sec:labels}
+
+No labelled set of AI-written Amazon reviews exists, so both authors label a common set of 200 reviews blind. The set is built to make the labels informative about detector errors, not to estimate prevalence directly. It has three blocks: 100 pre-ChatGPT reviews from the shared sample (January 2021 to 29 November 2022), 50 post-ChatGPT reviews from the shared sample (30 November 2022 to September 2023) and 50 reviews from the 2026 snapshot. Because flagged reviews are rare, a random draw would contain almost none; each block is therefore half reviews flagged by at least one detector (score $\geq 0.5$ from A's detector, Fakespot or HC3) and half flagged by none. The flagged half is spread as evenly as supply allows over four groups: flagged by A's detector only, by Fakespot only, by HC3 only, and by two or more detectors (Table~\ref{tab:labels}).
+
+\begin{table}[t]
+\centering
+\caption{Design of the 200-review hand-labelled set}
+\label{tab:labels}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Block & A only & Fakesp. & HC3 & 2+ & None & Total \\
+\midrule
+Pre-ChatGPT (2021--22) & 13 & 13 & 12 & 12 & 50 & 100 \\
+Post-ChatGPT (2022--23) & 7 & 6 & 6 & 6 & 25 & 50 \\
+2026 snapshot & 7 & 6 & 6 & 6 & 25 & 50 \\
+\midrule
+Total & 27 & 25 & 24 & 24 & 100 & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To keep labellers blind, the 200 reviews are shuffled together and shown with a neutral item number and the text only, without star rating, date, detector score or block. Calendar dates, years and year-numbered model names are replaced with a placeholder in all texts, reviews that discuss AI or bots are excluded, and lengths are limited to 30--250 words so that recent reviews do not stand out. Each labeller assigns \emph{human}, \emph{unsure} or \emph{AI} with a one-line reason, working alone, and the answer key is opened only after both have finished. We report inter-labeller agreement (Cohen's $\kappa$ \cite{cohen1960}) overall, by block and by flagged status. Disagreements are then resolved jointly and the resolution recorded; the results below are computed before that step, from the two independent labels. Each review gets a human AI-score, the mean of the two labels coded human $=0$, unsure $=0.5$, AI $=1$. For each detector we report the Spearman correlation of its score with this human score and its AUROC for separating reviews that at least one labeller marked AI. Because the draw over-samples flagged reviews, every statistic is weighted back to the population share of each block $\times$ flag-group stratum (e.g.\ 86\% of pre-ChatGPT reviews are flagged by none of the three detectors), and 95\% intervals come from 1,000 bootstrap resamples within strata. The pre-ChatGPT block doubles as a check on the labellers themselves: any review they mark as AI there is a human false alarm. After the 250-word cap, the 2026 reviews are still about twice as long as the 2021--23 ones (median 98 against 50--52 words), which labellers could notice.
+
+\subsection{Sub-problem A: prevalence estimation}
+
+Counting flagged reviews overstates the AI share by the false-positive rate. We therefore estimate the monthly share in two independent ways and report both; where they agree, the estimate is credible.
+
+\textit{1) Error-corrected share.} Let $\hat{p}_t$ be the sample-weighted share of reviews flagged in month $t$. With the detector's false-positive rate $\mathrm{FPR}$ taken from the pre-ChatGPT placebo and its true-positive rate $\mathrm{TPR}$ from the held-out unseen-family test, the Rogan--Gladen estimator \cite{rogan1978} is
+\begin{equation}
+\hat{\pi}_t = \frac{\hat{p}_t - \mathrm{FPR}}{\mathrm{TPR} - \mathrm{FPR}},
+\label{eq:rg}
+\end{equation}
+truncated to $[0,1]$. Applied to pre-ChatGPT months, it should be close to zero, which provides a built-in check.
+
+\textit{2) Corpus-level mixture.} Following Liang et al. \cite{liang2024monitoring}, the reviews of month $t$ are treated as draws from a mixture of a human distribution $P_H$, estimated from pre-ChatGPT reviews, and an AI distribution $P_A$, estimated from the generated twins:
+\begin{equation}
+P_t(x) = (1-\alpha_t)\,P_H(x) + \alpha_t\,P_A(x),
+\label{eq:mix}
+\end{equation}
+where $x$ is a review represented by its word occurrences (or, alternatively, its detector score). The mixing weight $\alpha_t$ is estimated by maximum likelihood over all reviews in the month. The estimator never labels a single review, so individual false positives do not accumulate.
+
+For both estimators, sample weights are applied and 95\% confidence intervals come from 1,000 bootstrap resamples within month; for the corrected share the bootstrap also resamples the placebo and test sets, so that uncertainty in FPR and TPR is carried into the interval. A difference-in-differences style comparison checks whether the post-release level exceeds the month-to-month variation before release. The same detector and correction are applied to the 2026 snapshot, with the caveat that its reviews are ranked, not random. For RQ-A3, the corrected share is broken down by verified status, length band, star rating, and whether the reviewer had posted before ChatGPT.
+
+\subsection{Sub-problem B: variables}
+
+The dependent variables are the number of helpful votes a review has received and its star rating. The main explanatory variable is the review's AI score from the chosen detector, multiplied by 10 so that effects are read per $+0.1$ of score; a binary flag at the calibrated threshold is used as an alternative. Controls are log word count, rating extremity ($|\text{rating}-3|$), verified purchase, presence of photos, title length, product popularity (log number of product ratings), and review age in days measured from a common reference date of 1 October 2023. Review age is essential: post-ChatGPT reviews are younger and have had less time to collect votes, which would otherwise make them, and any AI-like text among them, look less helpful. Product fixed effects are not used in the main models because most of the 68,997 sampled products contribute a single review; product popularity is controlled for instead. \todo{Thamer to confirm the final control list.}
+
+\subsection{Sub-problem B: models}
+
+\textit{Helpful votes (H1).} Votes are overdispersed counts, so we fit negative binomial regressions
+\begin{equation}
+\log \mathbb{E}[V_i] = \beta_0 + \beta_1\,\mathrm{AI}_i + \boldsymbol{\gamma}^{\top}\mathbf{x}_i + \mu_{m(i)},
+\label{eq:nb}
+\end{equation}
+where $V_i$ is the number of helpful votes for review $i$, $\mathrm{AI}_i$ is its scaled AI score, $\mathbf{x}_i$ the controls and $\mu_{m(i)}$ a fixed effect for the review's month (replacing review age in one specification). We report the incidence rate ratio $\exp(\beta_1)$, so that a value below 1 means fewer votes, with standard errors clustered by product. A sensitivity model keeps only reviews posted up to March 2023, because review volume and accumulated votes fall sharply in the final months of the corpus. Every model is checked for convergence and positive dispersion.
+
+\textit{Verified badge (H1a).} On the main sample pooled with the unverified booster, an interaction $\mathrm{AI}_i \times \mathrm{Verified}_i$ tests whether the vote penalty differs by verified status; separate models by group ease interpretation.
+
+\textit{Ratings (H2).} An ordinary least squares regression of star rating on the AI score, the same controls (except rating extremity) and month fixed effects, with standard errors clustered by product.
+
+\textit{Returning reviewers (H3).} On the 5,000-reviewer panel, each reviewer's mean AI score, AI-flagged share, length and lexical diversity are compared before and after ChatGPT with Wilcoxon signed-rank tests, and a reviewer fixed-effects regression of the AI score on a post-ChatGPT indicator removes stable differences between reviewers.
+
+\subsection{Separating AI authorship from AI-like style}
+
+A detector score can be high because a review was written by AI or because a person happens to write in a polished, generic style. The two have different implications, and B separates them with three tests. First, a \emph{placebo}: Eq.~\eqref{eq:nb} is fitted on pre-ChatGPT reviews only. Since none of these can be AI-written, any vote penalty there reflects style. Second, an \emph{interaction}: on all reviews, $\mathrm{AI}_i \times \mathrm{Post}_i$ tests whether the penalty grew once real AI use became possible. Third, \emph{style controls}: the models are refitted with seven standardised style measures (mean word and sentence length, punctuation and exclamation rates, first-person share, Flesch reading ease and MATTR). If the AI-score effect is the same size before and after ChatGPT and survives the style controls, readers are responding to an AI-like style rather than to AI authorship.
+
+\subsection{Linking A and B}
+
+All B models are re-estimated with A's calibrated score in place of the off-the-shelf scores, on the same 54,448 reviews and with the same controls. Because A's score is trained on rating- and length-matched pairs, it should be less correlated with rating and length on pre-ChatGPT reviews than the off-the-shelf scores, which reduces the risk of spurious associations in H1 and H2. To carry detector error into B's estimates, the main models are also re-estimated across bootstrap replicates of A's detector (retrained on resampled training pairs), and the spread of $\beta_1$ across replicates is reported alongside the usual standard errors. \todo{confirm this is feasible in the time left; otherwise report the simpler comparison across detectors.}
+
+\section{Results: Sub-problem A}
+\label{sec:resultsA}
+
+\subsection{Detector performance}
+
+Fig.~\ref{fig:curves} shows the training curves. Validation AUROC reaches 0.994 after a quarter of an epoch and stays between 0.995 and 0.997; validation loss is lowest between epochs 1.25 and 2 and drifts up in the third epoch while training loss keeps falling, so we stop at two epochs. After isotonic calibration, the threshold that gives a 1.00\% false-positive rate on the 3,000 validation humans gives 1.46\% on the 1,300 separate test humans and catches 91\% of the calibration twins. The usual 0.5 cut-off would flag 9.6\% of human test reviews, which shows why the threshold must be set on human text.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_training_curves.pdf}
+\caption{Training curves of the fine-tuned detector, evaluated every quarter epoch on held-out calibration twins and rating- and length-matched calibration humans ($n=374$). AUROC before training is 0.47 (not shown). The dotted line marks the two epochs used.}
+\label{fig:curves}
+\end{figure}
+
+Table~\ref{tab:lofo} and Fig.~\ref{fig:lofo} report the leave-one-family-out test. When a family's twins are left out of training, the detector still separates them from human reviews almost perfectly for Qwen, Llama and Claude (AUROC 0.996--0.999; 92--98\% caught at the threshold). GPT-5.4-mini is the exception: AUROC falls to 0.950 and only 58\% are caught, almost entirely because GPT \emph{rewrites} of real reviews are missed (13\% caught, against 92\% for GPT reviews written from scratch). Averaged over the four families, the detector catches 85.8\% of reviews from a model it has never seen; this is the sensitivity used in the prevalence correction. The off-the-shelf detectors do much worse at the same 1\% false-positive rate: Fakespot catches 67--75\% of Qwen and Llama twins but only 20\% of GPT and 40\% of Claude twins, and HC3 catches 2--10\% of every family. The DeBERTa detector trained on RAID reaches AUROC 0.82--0.95 but catches only 18--54\% at a 1\% false-positive rate (19\% of GPT and 23\% of Claude twins); at its default cut-off of 0.5 it catches 69--95\% but also flags 24\% of human test reviews. A logistic regression on style features alone catches 26--65\%, so most of what the fine-tuned detector uses is not simple style.
+
+\begin{table}[t]
+\centering
+\caption{Leave-one-family-out test: share of the held-out family's twins caught at the 1\% false-positive threshold}
+\label{tab:lofo}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Held out & $n$ & AUROC & All & Scratch & Rewrite & Notes \\
+\midrule
+Qwen & 915 & 0.996 & 92\% & 95\% & 91\% & 89\% \\
+Llama & 398 & 0.999 & 98\% & 99\% & 100\% & 94\% \\
+GPT & 194 & 0.950 & 58\% & 92\% & 13\% & 87\% \\
+Claude & 200 & 0.997 & 95\% & 99\% & 89\% & 100\% \\
+\midrule
+Mean & & & 86\% & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_lofo.pdf}
+\caption{Share of each family's AI twins caught by each detector at its own 1\% false-positive threshold on test humans. Our detector is retrained without the family it is tested on; the other detectors are not trained on our data. DeBERTa: desklib, trained on RAID.}
+\label{fig:lofo}
+\end{figure}
+
+Both zero-shot detectors, which need no training data, are far weaker on review-length text. Fast-DetectGPT reaches AUROC 0.67--0.72 on the four main families and Binoculars 0.67--0.73; at a 1\% false-positive threshold set on validation humans they catch 2--7\% and 4--10\% of twins. On the 5,000-review subsample both flag slightly \emph{fewer} reviews after ChatGPT than before (Fast-DetectGPT 1.4\% before and 1.2\% after; Binoculars 1.7\% and 1.2\%), so neither sees the rise. Short, sampled reviews give these methods too few tokens to work with, and our small scoring models are weaker than the 7B models used in the original papers; supervised training on matched twins is needed in this setting. The DeBERTa detector's errors also follow length: on pre-ChatGPT reviews its score correlates $-0.34$ with log length (ours: $-0.03$), so it treats short human reviews as AI-like.
+
+\subsection{Prevalence of AI-written reviews}
+
+On pre-ChatGPT reviews in the shared sample, which are human by construction, our detector flags 0.97\%; after ChatGPT it flags 1.70\%. Correcting for both error rates gives an AI-written share of 0.86\% (95\% bootstrap CI 0.57--1.11\%) for December 2022 to September 2023. Fig.~\ref{fig:prev} shows the monthly series. The corrected share stays near zero in every month of 2021 and 2022 and in the first two months after ChatGPT's release, rises to 1.1--1.3\% in February--April 2023, and reaches 1.9--2.1\% in July--September 2023, with confidence intervals clearly above zero. The corpus-level mixture estimate, which uses no detector and no threshold, moves with it: its share rises from 1.4\% before ChatGPT (the model's baseline error) to 2.5\% after, peaking at 4.4\% in August 2023. Fakespot, corrected in the same way, gives a higher estimate (2.1\%, CI 1.4--2.7\%) that follows the same timing. HC3 cannot be used: at its usual cut-off it flags 9.4\% of pre-ChatGPT reviews but catches only 31\% of AI twins, so the corrected series swings between 0 and 19\% from month to month, including before ChatGPT existed.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_prevalence.pdf}
+\caption{Estimated share of AI-written reviews by month, Amazon Beauty \& Personal Care, January 2021 -- September 2023 (shared sample, reviews of 30+ words, sample-weighted). Detector series are corrected for false positives (pre-ChatGPT placebo) and sensitivity (leave-one-family-out); the band is a 95\% bootstrap interval (1,000 resamples). The mixture estimate follows Liang et al.\ \cite{liang2024monitoring} and has a non-zero baseline before ChatGPT.}
+\label{fig:prev}
+\end{figure*}
+
+\subsection{Robustness and who uses AI}
+
+Our detector's errors do not follow review length or rating (Table~\ref{tab:robust}). On pre-ChatGPT reviews its false-positive rate is 0.2--1.1\% in every length band, 0.5--1.2\% at every star level and 0.9\% (verified) or 1.6\% (unverified), and its flags are uncorrelated with rating ($r=0.02$) and log length ($r=-0.03$). Fakespot's false-positive rate rises with length (2.4\% to 3.7\%) and HC3's reaches 10.8\% for short reviews and 15.6\% for unverified ones, which could create spurious links in Sub-problem B. The three detectors flag largely different reviews (Cohen's $\kappa$ 0.06--0.23).
+
+\begin{table}[t]
+\centering
+\caption{False-positive rate on pre-ChatGPT shared-sample reviews by group}
+\label{tab:robust}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Group & Ours & Fakespot & HC3 \\
+\midrule
+30--60 words & 1.1\% & 2.4\% & 10.8\% \\
+61--150 words & 0.8\% & 3.7\% & 7.4\% \\
+150+ words & 0.2\% & 3.5\% & 6.1\% \\
+1 star & 0.7\% & 2.2\% & 6.1\% \\
+3 stars & 0.5\% & 2.2\% & 9.2\% \\
+5 stars & 1.2\% & 3.2\% & 10.2\% \\
+Verified & 0.9\% & 2.5\% & 8.3\% \\
+Unverified & 1.6\% & 4.6\% & 15.6\% \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize Fakespot and HC3 at their usual 0.5 cut-off.}
+\end{tabular}
+\end{table}
+
+Corrected against each group's own pre-ChatGPT false-positive rate, the post-ChatGPT AI share is higher for unverified reviews (1.1\% against 0.6\% for verified), for long reviews (2.6\% for 150+ words against 0.4\% for 30--60 words), for four- and five-star reviews (0.9\% against 0.4\% for two and three stars) and for reviewers who had written reviews before ChatGPT (1.1\% against 0.7\% for new reviewers).
+
+% TODO (Thamer): Results for Sub-problem B go before the Discussion.
+
+\subsection{Blind hand labels}
+\label{sec:reslabels}
+
+The two labellers agree on 51.5\% of the 200 reviews (Table~\ref{tab:handlabels}); Cohen's $\kappa$ is 0.11 for the three classes, 0.09 for AI against not-AI and 0.20 on the 115 reviews that neither marked unsure. This is slight agreement, in line with earlier findings that people judge machine-written text at close to chance and rely on flawed cues \cite{clark2021,jakesch2023}. The labellers also differ in how often they say AI: one marks 10 reviews as AI and 72 as unsure, the other 40 as AI and 23 as unsure. Both mark AI in only four reviews, all from the 2026 snapshot, where agreement is also highest ($\kappa=0.32$ for AI against not-AI).
+
+Human judgement is not a reliable gold standard here. In the pre-ChatGPT block, where every review is human, one labeller marks none as AI but the other marks 13\% (95\% CI 6--21\%, population-weighted), so humans also produce false alarms on AI-like style. The post-ChatGPT share marked AI by at least one labeller (12.6\%, CI 4.5--22.5\%) is no higher than the pre-ChatGPT share (13.1\%), while the 2026 snapshot stands apart at 44\% (CI 38--52\%). The labels thus agree with the detector that AI text was rare in 2023 and more common in the 2026 snapshot, without being able to measure the 2023 share.
+
+\begin{table}[t]
+\centering
+\caption{Detector scores against the blind human labels (200 reviews). Spearman $\rho$ with the mean human AI-score (human $=0$, unsure $=0.5$, AI $=1$), by block, and AUROC for reviews marked AI by at least one labeller; all population-weighted within blocks; 95\% bootstrap CIs in brackets for the pooled columns.}
+\label{tab:handlabels}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Spearman $\rho$ with human score} & AUROC \\
+\cmidrule(lr){2-5}
+Detector & All & Pre & Post & 2026 & All \\
+\midrule
+Ours & \textbf{0.62} [.55,.70] & 0.20 & \textbf{0.38} & \textbf{0.75} & 0.79 [.73,.87] \\
+Fakespot & 0.46 [.36,.56] & 0.16 & 0.09 & 0.68 & 0.78 [.71,.86] \\
+HC3 & 0.44 [.30,.56] & \textbf{0.25} & 0.27 & 0.59 & \textbf{0.80} [.71,.88] \\
+DeBERTa & 0.44 [.32,.56] & 0.21 & $-$0.10 & \textbf{0.75} & 0.79 [.69,.88] \\
+Binoculars & 0.26 [.11,.39] & 0.06 & 0.19 & 0.36 & 0.71 [.60,.80] \\
+Fast-DetectGPT & 0.25 [.10,.39] & 0.09 & 0.21 & 0.36 & 0.70 [.60,.80] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our detector's score tracks the human score more closely than any other detector when the blocks are pooled ($\rho=0.62$ against 0.44--0.46 for the off-the-shelf classifiers and about 0.25 for the zero-shot methods), and it has the highest within-block correlation in the post-ChatGPT and 2026 blocks. Within the pre-ChatGPT block every detector agrees only weakly with the labellers ($\rho\le0.25$), which is expected, since the labels there are human false alarms on style. AUROCs are similar for the four supervised detectors (0.78--0.80) and lower for the zero-shot ones (about 0.70). With only four reviews that both labellers mark AI, sensitivity against a consensus label cannot be estimated; on the 89 reviews both mark human, our detector flags 14\%, Fakespot 9\%, DeBERTa 11\% and HC3 under 1\% at their 1\% false-positive thresholds, mostly 2026 snapshot reviews.
+
+The labellers rely on cues that are only partly those of the detectors. Reviews they rate as more AI-like are longer ($\rho=0.27$ with log length), use more commas ($0.31$), are harder to read (Flesch $-0.26$), use fewer first-person words ($-0.25$) and carry higher star ratings ($0.29$). The reasons given most often for AI are formal or organised writing, lists of adjectives, exaggeration and ``too much information''; the reasons for human are personal experience, everyday or casual wording, negative points, slang and spelling errors. Our detector was trained on twins matched in rating and length, so it does not rely on the length and rating cues that sway the labellers.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Why matched twins work where general detectors fail}
+
+The main lesson of Sub-problem A is that detecting AI text in short product reviews needs training data from the same setting. Off-the-shelf detectors are trained on long answers, essays or news text, and on reviews they fail in two ways. HC3 confuses short or unverified human reviews with machine text (false-positive rates up to 16\%) while catching only a few percent of real AI reviews at a strict threshold. Fakespot does better on the open models but catches only 20--40\% of GPT and Claude reviews, the commercial models that reviewers are most likely to use. Even a strong recent detector trained on many modern LLMs (DeBERTa on RAID) catches only a third of our twins at a strict threshold and treats short human reviews as AI-like. The two zero-shot detectors, which need no training data, have too few tokens per review to measure anything reliable (AUROC about 0.7). Pairing each human review with an AI twin of the same product, rating and length removes the shortcuts these detectors rely on: the trained detector's errors are spread evenly across length, rating and verification status, and it still catches 86\% of reviews from a model family it never saw. The exploratory analysis shows what it can use instead: AI reviews read like advertising (``highly recommend'', ``perfect for'', ``for anyone''), use a more varied but less personal vocabulary and are harder to read than what customers write.
+
+\subsection{The rewrite blind spot}
+
+All four model families are easy to detect when they write a review from scratch or from notes. The hard case is a customer who writes their own review and asks a model to polish it. Rewrites keep the customer's content, length and opinion and change only the surface, and a GPT-5.4-mini rewrite is caught only 13\% of the time when GPT is held out of training (Table~\ref{tab:lofo}). This is probably also the most common real use. Our prevalence estimates therefore measure reviews that are substantially machine-written; they are a lower bound for the wider category of AI-assisted reviews, and the true share of reviews touched by AI is likely higher.
+
+\subsection{How much AI, and when}
+
+Before ChatGPT, the corrected AI share is zero within sampling error in every month, which is what a valid detector should show on reviews that are human by construction. After the release it stays near zero for two months and then rises in steps, to about 1.2\% in spring 2023 and about 2\% from July 2023. The corpus-level mixture estimate, which uses no detector and no threshold, rises at the same time and by a similar amount, so the rise does not come from one method's quirks. A share of 1--2\% is small but not trivial: this category receives roughly 100,000 reviews of 30 or more words a month, so 2\% is about 2,000 AI-written reviews a month in one category alone. The groups with the highest shares (unverified purchases, long reviews and four- and five-star reviews) are the ones that matter most for trust and for ranking, because long and positive reviews tend to be shown first.
+
+The 2026 snapshot gives a very different number: the detector flags 35.5\% of the 400 reviews. This should not be read as a jump in prevalence from 2\% to over a third. The snapshot holds only the top-ranked reviews of 50 best-selling products, which are longer and more polished than the average review, and it was saved by hand rather than sampled. Long reviews already had the highest AI share in 2023 (2.6\% for reviews over 150 words), and newer models may write in ways our training families do not cover. The snapshot is best read as a sign that AI-like text is now common among the reviews shoppers see first; measuring present-day prevalence would need a random sample of recent reviews. \todo{update once the 50 hand labels for the 2026 block are scored.}
+
+\subsection{Implications for Sub-problem B}
+
+Two results matter for B's tests of helpful votes and ratings. First, because the detector's false positives do not depend on rating or length, its score can enter B's models without creating spurious associations through those variables, which is a risk with Fakespot and especially HC3. Second, because the AI share is low and concentrated in long and highly rated reviews, any effect of AI authorship on votes rests on a small number of flagged reviews, and B's placebo and style controls are needed to separate AI authorship from AI-like style. \todo{Thamer: link to B's results, e.g.\ whether the vote penalty appears before ChatGPT (style) or only after (authorship).}
+
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+\item \emph{Generators.} The twins come from small and mid-size models with simple prompts. Real reviewers may use larger models, longer conversations, or several rounds of editing, and future models will write differently. The leave-one-family-out test measures how well the detector generalises to a new family, but it cannot cover every model or use.
+\item \emph{Rewrites.} Lightly edited reviews are mostly missed, so prevalence is a lower bound for AI-assisted text (Section~\ref{sec:discussion}).
+\item \emph{Sensitivity estimate.} The correction assumes that sensitivity on real AI reviews equals the mean sensitivity on unseen twin families (86\%). If real AI reviews are harder to detect than our twins, the true share is higher than our estimate.
+\item \emph{Scope.} Only reviews of 30 or more words are scored, because shorter texts carry too little signal; the AI share among very short reviews is unknown. The study covers one category and one platform, and the public corpus ends in September 2023.
+\item \emph{2026 snapshot.} The snapshot is small, hand-saved, ranked by Amazon rather than random, and limited to best-selling products, so it cannot be compared directly with the 2021--2023 estimates.
+\item \emph{Hand labels.} Agreement between the two labellers is slight ($\kappa=0.11$), the labellers themselves mark up to 13\% of pre-ChatGPT reviews as AI, and only four reviews are marked AI by both, so the hand labels can rank detectors by how well they track human judgement but cannot measure accuracy against true authorship. The 2026 reviews are also longer than the 2021--23 ones, which labellers may have noticed. The results are from the two independent labels; the joint resolution of the 97 disagreements may shift them slightly.
+\item \emph{Small test sets.} The in-family test sets for GPT and Claude hold only 26--30 twins, so their rates are imprecise; the leave-one-family-out test, which uses all of a family's twins, is the more reliable measure.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+AI-written reviews on Amazon can be measured, but not with general-purpose detectors. A detector trained on pre-ChatGPT reviews paired with matched AI twins keeps its false-positive rate near 1\% for every type of review, generalises to model families it has not seen, and gives a prevalence estimate that agrees with a detector-free method. In Beauty \& Personal Care, AI-written reviews were essentially absent before ChatGPT and reached about 2\% of reviews by mid-2023, concentrated in long, positive and unverified reviews; reviews that are only polished by AI largely escape detection, so the true extent of AI assistance is larger. \todo{Thamer: one sentence on B's conclusion.} For platforms, the results suggest that disclosure rules and detection should focus on long, highly rated reviews, and that detectors should be validated on the platform's own pre-AI history before being used to make claims about AI content.
+
+
+\appendix
+\section{Prompts used to generate AI twins}
+\label{app:prompts}
+
+Each AI twin is produced from one human review by a single user message (no system message), in one of the three modes below. Placeholders are filled from the human twin: \texttt{\{product\}} is the product title (cut to 200 characters), \texttt{\{stars\}} the human review's star rating, \texttt{\{words\}} its word count (at least 30), \texttt{\{review\}} the full human review, and \texttt{\{keywords\}} the first five distinct words of four or more letters in the human review after common stop words are removed. The same templates are used for every model (script \texttt{a13\_generate\_twins\_mlx.py}; the API models reuse it through \texttt{a18\_generate\_twins\_api.py}).
+
+\begin{figure*}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash\ttfamily}X@{}}
+\toprule
+\textbf{Mode (share)} & \normalfont\textbf{Prompt template} \\
+\midrule
+Write from scratch (40\%) & Write an Amazon customer review for this product: \{product\}. You give it \{stars\} out of 5 stars. Write about \{words\} words. Output only the review text, no title, no star line. \\
+Rewrite (40\%) & Polish and improve this Amazon review so it reads well. Keep the same opinion and about the same length (\{words\} words). Output only the improved review.\newline\newline Review: \{review\} \\
+Expand from notes (20\%) & Write a \{stars\}-star Amazon review of about \{words\} words for \{product\}, based on these notes: \{keywords\}. Output only the review text. \\
+\bottomrule
+\end{tabularx}
+\caption{Prompt templates for the three generation modes (verbatim; placeholders in braces).}
+\label{fig:prompts}
+\end{figure*}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

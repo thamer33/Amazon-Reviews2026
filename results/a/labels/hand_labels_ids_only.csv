@@ -1,0 +1,201 @@
+item_id,review_id,source,block,group,flag_group,lama,lama_reason,thamer,thamer_reason,agree,w
+R001,121822,shared_sample,post_2022_23,flagged,HC3 only,human,product description,human,Personal experience ,True,0.014254453238439985
+R002,60517,shared_sample,pre_2021_22,unflagged,none,unsure,list of three,human,Personal experience ,False,0.017285710472224446
+R003,38264,shared_sample,pre_2021_22,flagged,Fakespot only,human,personal ,human,Personal experience ,True,0.001308027014762019
+R004,69970,shared_sample,pre_2021_22,unflagged,none,human, recommendation by public figures,human,"Slang, general sentences ",True,0.017285710472224446
+R005,19792,shared_sample,post_2022_23,flagged,2+ detectors,human,product description,AI,List of adjectives ,False,0.004816246395484385
+R006,47196,shared_sample,pre_2021_22,flagged,A only,unsure,product description,human,"Slang, general sentences ",False,0.0015441700394050839
+R007,RI88VV3WFG5QL,2026_snapshot,snapshot_2026,unflagged,none,AI,fluent,unsure,Mixed signals,False,0.019873417721518988
+R008,R33EJHA5PRKJKA,2026_snapshot,snapshot_2026,unflagged,none,human,personal ,human,Typo error ,True,0.019873417721518988
+R009,8975,shared_sample,pre_2021_22,unflagged,none,human,personal ,human,"Slang, general sentences ",True,0.017285710472224446
+R010,RATUX16BTE0HI,2026_snapshot,snapshot_2026,unflagged,none,human,personal ,human,General writing ,True,0.019873417721518988
+R011,R3MFSYP7PBXQ6M,2026_snapshot,snapshot_2026,unflagged,none,unsure,list of three,human,"Slang, general sentences ",False,0.019873417721518988
+R012,R36IK4EMJMUP9W,2026_snapshot,snapshot_2026,flagged,HC3 only,human,everyday language,human,"Slang, general sentences ",True,0.01160337552742616
+R013,9921,shared_sample,pre_2021_22,unflagged,none,human,confusion,human,Gernral writing ,True,0.017285710472224446
+R014,33844,shared_sample,pre_2021_22,unflagged,none,human,personal ,unsure,Mixed signals,False,0.017285710472224446
+R015,86671,shared_sample,post_2022_23,flagged,A only,human,price vs quality,AI,Marketing words ,False,0.0030150841857081506
+R016,51790,shared_sample,post_2022_23,unflagged,none,human,personal ,human,General writing ,True,0.033724768390698816
+R017,R31BS872NIJOGB,2026_snapshot,snapshot_2026,unflagged,none,human,product description,unsure,Mixed signals,False,0.019873417721518988
+R018,125515,shared_sample,post_2022_23,flagged,HC3 only,unsure,explanatory ,AI,List of adjectives ,False,0.014254453238439985
+R019,13182,shared_sample,pre_2021_22,flagged,2+ detectors,human,spacing,AI,Formal writing,False,0.001481540802434532
+R020,R23808KIASQ3K7,2026_snapshot,snapshot_2026,flagged,A only,unsure,ad-like,human,Too Much writing ,False,0.0081374321880651
+R021,70637,shared_sample,pre_2021_22,flagged,Fakespot only,human,price vs quality,human,General speaking ,True,0.001308027014762019
+R022,117504,shared_sample,pre_2021_22,unflagged,none,unsure,wordy,human,Explanations point (),False,0.017285710472224446
+R023,1720,shared_sample,pre_2021_22,flagged,2+ detectors,human,simple,human,General speaking ,True,0.001481540802434532
+R024,22533,shared_sample,post_2022_23,unflagged,none,human,specific,unsure,Mixed signals,False,0.033724768390698816
+R025,126973,shared_sample,post_2022_23,flagged,HC3 only,human,personal ,human,General speaking ,True,0.014254453238439985
+R026,80790,shared_sample,post_2022_23,flagged,2+ detectors,unsure,too much info,human,General speaking ,False,0.004816246395484385
+R027,R3EN8OVMGNMNOX,2026_snapshot,snapshot_2026,unflagged,none,human,everyday language,human,General speaking ,True,0.019873417721518988
+R028,R3RA8JFJXIUQUI,2026_snapshot,snapshot_2026,unflagged,none,unsure, this but that,human,General writing ,False,0.019873417721518988
+R029,107513,shared_sample,pre_2021_22,unflagged,none,unsure, this but that,human,General writing ,False,0.017285710472224446
+R030,66693,shared_sample,pre_2021_22,flagged,A only,human,personal ,unsure,Mixed signals,False,0.0015441700394050839
+R031,40322,shared_sample,pre_2021_22,unflagged,none,unsure,personal,human,General speaking ,False,0.017285710472224446
+R032,98744,shared_sample,pre_2021_22,unflagged,none,human,negative,human,General speaking ,True,0.017285710472224446
+R033,37029,shared_sample,post_2022_23,unflagged,none,human,negative,human,Personal experience ,True,0.033724768390698816
+R034,4659,shared_sample,pre_2021_22,flagged,A only,unsure,price vs quality,human,General speaking ,False,0.0015441700394050839
+R035,21823,shared_sample,pre_2021_22,flagged,2+ detectors,human,negative,human,Personal experience ,True,0.001481540802434532
+R036,R322HFJ24WAGS6,2026_snapshot,snapshot_2026,unflagged,none,human,specific,human,General writing ,True,0.019873417721518988
+R037,142566,shared_sample,post_2022_23,unflagged,none,human,specific,human,General writing ,True,0.033724768390698816
+R038,99349,shared_sample,pre_2021_22,flagged,HC3 only,human,specific,AI,No personal details ,False,0.006738118754615912
+R039,74112,shared_sample,post_2022_23,flagged,HC3 only,human,personal,human,Personal experience ,True,0.014254453238439985
+R040,3134,shared_sample,pre_2021_22,flagged,HC3 only,human,specific,human,Personal experience ,True,0.006738118754615912
+R041,83836,shared_sample,post_2022_23,flagged,Fakespot only,human,personal,AI,List of adjectives ,False,0.003558500521504387
+R042,55038,shared_sample,pre_2021_22,unflagged,none,unsure,wordy,unsure,Mixed signals,True,0.017285710472224446
+R043,39644,shared_sample,post_2022_23,flagged,A only,unsure,wordy,unsure,Mixed signals,True,0.0030150841857081506
+R044,R7PQV4B3N9QDD,2026_snapshot,snapshot_2026,flagged,HC3 only,unsure,personal,human,Personal experience ,False,0.01160337552742616
+R045,114538,shared_sample,pre_2021_22,flagged,A only,unsure,lists,AI,List of adjectives ,False,0.0015441700394050839
+R046,2656,shared_sample,pre_2021_22,unflagged,none,human,personal,AI,No personal details ,False,0.017285710472224446
+R047,115995,shared_sample,pre_2021_22,unflagged,none,human,negative,human,Personal experience ,True,0.017285710472224446
+R048,47173,shared_sample,post_2022_23,unflagged,none,unsure,,human,General writing ,False,0.033724768390698816
+R049,R1IS919S0V60NP,2026_snapshot,snapshot_2026,unflagged,none,unsure,fluent,human,Personal experience ,False,0.019873417721518988
+R050,33191,shared_sample,pre_2021_22,flagged,Fakespot only,human,personal,human,Incorrect spelling ,True,0.001308027014762019
+R051,R5SRLDP7U7PY4,2026_snapshot,snapshot_2026,flagged,HC3 only,unsure,lists,unsure,Mixed signals,True,0.01160337552742616
+R052,136819,shared_sample,post_2022_23,unflagged,none,human,personal,human,General writing ,True,0.033724768390698816
+R053,80365,shared_sample,pre_2021_22,unflagged,none,human,product description,AI,Formal writing,False,0.017285710472224446
+R054,29184,shared_sample,post_2022_23,unflagged,none,human,negative,human,General speaking ,True,0.033724768390698816
+R055,R15819TCMR8WN8,2026_snapshot,snapshot_2026,flagged,2+ detectors,unsure,personal,AI,Formal writing,False,0.056962025316455694
+R056,R3IE1AA96U39OS,2026_snapshot,snapshot_2026,unflagged,none,human,personal,human,General speaking ,True,0.019873417721518988
+R057,42414,shared_sample,pre_2021_22,unflagged,none,human,personal ,AI,Formal writing,False,0.017285710472224446
+R058,114469,shared_sample,post_2022_23,flagged,A only,unsure,personal,unsure,Mixed signals,True,0.0030150841857081506
+R059,37919,shared_sample,pre_2021_22,flagged,2+ detectors,unsure,lists,AI,List of adjectives ,False,0.001481540802434532
+R060,135558,shared_sample,post_2022_23,flagged,HC3 only,human,everyday language,human,General speaking ,True,0.014254453238439985
+R061,68717,shared_sample,pre_2021_22,flagged,2+ detectors,human,personal,human,Personal experience ,True,0.001481540802434532
+R062,46766,shared_sample,pre_2021_22,flagged,Fakespot only,human,personal,unsure,Mixed signals,False,0.001308027014762019
+R063,R2LB53CA43YO08,2026_snapshot,snapshot_2026,flagged,Fakespot only,unsure,wordy,AI,Formal writing,False,0.00580168776371308
+R064,R19ZO4GC0ANSP7,2026_snapshot,snapshot_2026,flagged,2+ detectors,unsure,ad-like,AI,Formal writing,False,0.056962025316455694
+R065,R1EP7QB9RJCIN9,2026_snapshot,snapshot_2026,flagged,2+ detectors,unsure,personal,AI,List of adjectives ,False,0.056962025316455694
+R066,RNQM7MZSWXFQX,2026_snapshot,snapshot_2026,flagged,2+ detectors,unsure,product description,AI,Formal writing,False,0.056962025316455694
+R067,R3UX9W0PO17A6W,2026_snapshot,snapshot_2026,unflagged,none,human,everyday language,human,General writing ,True,0.019873417721518988
+R068,144635,shared_sample,post_2022_23,unflagged,none,unsure,lists,human,General speaking ,False,0.033724768390698816
+R069,112341,shared_sample,pre_2021_22,unflagged,none,human,personal,human,Personal experience ,True,0.017285710472224446
+R070,25999,shared_sample,pre_2021_22,unflagged,none,human,spacing,human,General writing ,True,0.017285710472224446
+R071,136764,shared_sample,post_2022_23,unflagged,none,human,spacing,human,Incorrect spelling ,True,0.033724768390698816
+R072,75745,shared_sample,pre_2021_22,flagged,2+ detectors,unsure,wordy,human,Personal experience ,False,0.001481540802434532
+R073,105147,shared_sample,pre_2021_22,unflagged,none,human,negative,human,Incorrect spelling ,True,0.017285710472224446
+R074,65031,shared_sample,post_2022_23,flagged,2+ detectors,unsure,personal,AI,Formal writing,False,0.004816246395484385
+R075,26830,shared_sample,post_2022_23,flagged,Fakespot only,human,spacing,AI,List of adjectives ,False,0.003558500521504387
+R076,RTLJAHXHYDE4,2026_snapshot,snapshot_2026,flagged,Fakespot only,unsure,too much info,unsure,Mixed signals,True,0.00580168776371308
+R077,132889,shared_sample,post_2022_23,flagged,2+ detectors,human,negative,AI,More organized ,False,0.004816246395484385
+R078,22014,shared_sample,pre_2021_22,flagged,A only,human,negative,human,General speaking ,True,0.0015441700394050839
+R079,3325,shared_sample,pre_2021_22,unflagged,none,human,personal,human,Personal experience ,True,0.017285710472224446
+R080,R3CTFL13WHQY0M,2026_snapshot,snapshot_2026,unflagged,none,unsure,too much info,human,General writing ,False,0.019873417721518988
+R081,53569,shared_sample,pre_2021_22,unflagged,none,unsure,contradictory ,human,General speaking ,False,0.017285710472224446
+R082,R1SKO22CL0435Y,2026_snapshot,snapshot_2026,flagged,2+ detectors,AI,too much info,AI,Formal writing,True,0.056962025316455694
+R083,R2JXMO1LQ9O7Z2,2026_snapshot,snapshot_2026,flagged,HC3 only,human,everyday language,human,General speaking ,True,0.01160337552742616
+R084,140538,shared_sample,post_2022_23,flagged,2+ detectors,AI,lists,unsure,Mixed signals,False,0.004816246395484385
+R085,145634,shared_sample,post_2022_23,unflagged,none,human,everyday language,human,General speaking ,True,0.033724768390698816
+R086,37839,shared_sample,pre_2021_22,unflagged,none,human,praise,AI,Formal writing,False,0.017285710472224446
+R087,131965,shared_sample,pre_2021_22,flagged,A only,unsure,specific,human,General speaking ,False,0.0015441700394050839
+R088,22712,shared_sample,pre_2021_22,unflagged,none,human,personal,human,Personal experience ,True,0.017285710472224446
+R089,R20XG69I0Y3345,2026_snapshot,snapshot_2026,unflagged,none,human,personal,human,Personal experience ,True,0.019873417721518988
+R090,22286,shared_sample,post_2022_23,flagged,A only,human,everyday language,human,General writing ,True,0.0030150841857081506
+R091,145925,shared_sample,post_2022_23,unflagged,none,human,everyday language,human,General speaking ,True,0.033724768390698816
+R092,RF2NP4YERET4C,2026_snapshot,snapshot_2026,unflagged,none,human,everyday language,human,General writing ,True,0.019873417721518988
+R093,132459,shared_sample,post_2022_23,unflagged,none,human,personal,unsure,Mixed signals,False,0.033724768390698816
+R094,19198,shared_sample,pre_2021_22,flagged,Fakespot only,unsure,personal,human,General writing ,False,0.001308027014762019
+R095,22449,shared_sample,pre_2021_22,unflagged,none,human,everyday language,human,Generally speaking ,True,0.017285710472224446
+R096,119522,shared_sample,post_2022_23,unflagged,none,human,spacing,AI,More organized ,False,0.033724768390698816
+R097,93093,shared_sample,pre_2021_22,unflagged,none,unsure,this or that,unsure,Mixed signals,True,0.017285710472224446
+R098,48184,shared_sample,pre_2021_22,flagged,A only,unsure,vague,human,General writing ,False,0.0015441700394050839
+R099,78935,shared_sample,pre_2021_22,unflagged,none,unsure,personal,human,General writing ,False,0.017285710472224446
+R100,R174XRA6T11SZ9,2026_snapshot,snapshot_2026,flagged,A only,unsure,contradictory ,human,General writing ,False,0.0081374321880651
+R101,10099,shared_sample,pre_2021_22,unflagged,none,unsure,broad,AI,Formal writing,False,0.017285710472224446
+R102,ROMM9GH8RFOHI,2026_snapshot,snapshot_2026,flagged,A only,unsure,lists,AI,List of adjectives ,False,0.0081374321880651
+R103,9916,shared_sample,pre_2021_22,flagged,A only,human,negative,human,Personal experience ,True,0.0015441700394050839
+R104,R3GF6W4RRP3E47,2026_snapshot,snapshot_2026,flagged,HC3 only,human,personal,human,Personal experience ,True,0.01160337552742616
+R105,138879,shared_sample,post_2022_23,unflagged,none,human,praise,human,General speaking ,True,0.033724768390698816
+R106,57717,shared_sample,pre_2021_22,unflagged,none,human,personal,AI,List of adjectives ,False,0.017285710472224446
+R107,R2HAEJ1ECECK2Z,2026_snapshot,snapshot_2026,flagged,A only,unsure,too much info,AI,Formal writing,False,0.0081374321880651
+R108,28387,shared_sample,pre_2021_22,flagged,A only,human,specific,human,General speaking ,True,0.0015441700394050839
+R109,124154,shared_sample,pre_2021_22,unflagged,none,human,typos,human,General writing ,True,0.017285710472224446
+R110,R1GXDG3MQNC4FJ,2026_snapshot,snapshot_2026,flagged,Fakespot only,AI,lists,AI,Formal writing,True,0.00580168776371308
+R111,41957,shared_sample,pre_2021_22,unflagged,none,human,everyday language,human,General speaking ,True,0.017285710472224446
+R112,61776,shared_sample,pre_2021_22,unflagged,none,human,everyday language,human,General speaking ,True,0.017285710472224446
+R113,12547,shared_sample,pre_2021_22,flagged,Fakespot only,unsure,contradictory ,human,Personal experience ,False,0.001308027014762019
+R114,12391,shared_sample,pre_2021_22,flagged,HC3 only,human,spacing,human,General writing ,True,0.006738118754615912
+R115,R1583IOHLRBVRJ,2026_snapshot,snapshot_2026,flagged,2+ detectors,unsure,too much info,AI,Formal writing,False,0.056962025316455694
+R116,119575,shared_sample,pre_2021_22,unflagged,none,human,everyday language,human,General speaking ,True,0.017285710472224446
+R117,R117D7AFVAYGK6,2026_snapshot,snapshot_2026,unflagged,none,human,everyday language,human,General writing ,True,0.019873417721518988
+R118,10225,shared_sample,pre_2021_22,flagged,HC3 only,unsure,generic,human,General speaking ,False,0.006738118754615912
+R119,22294,shared_sample,pre_2021_22,flagged,Fakespot only,human,personal,AI,Formal writing,False,0.001308027014762019
+R120,87164,shared_sample,post_2022_23,unflagged,none,human,negative,human,General speaking ,True,0.033724768390698816
+R121,R2NDAG9STWROP0,2026_snapshot,snapshot_2026,unflagged,none,human,personal,unsure,Mixed signals,False,0.019873417721518988
+R122,76262,shared_sample,pre_2021_22,unflagged,none,human,negative,human,Incorrect spelling ,True,0.017285710472224446
+R123,145896,shared_sample,post_2022_23,flagged,2+ detectors,AI,too much info,unsure,Mixed signals,False,0.004816246395484385
+R124,101500,shared_sample,post_2022_23,flagged,Fakespot only,human,everyday language,human,General writing ,True,0.003558500521504387
+R125,140537,shared_sample,post_2022_23,flagged,A only,AI,lists,human,General speaking ,False,0.0030150841857081506
+R126,61927,shared_sample,post_2022_23,unflagged,none,unsure,vague,human,General writing ,False,0.033724768390698816
+R127,42088,shared_sample,pre_2021_22,flagged,HC3 only,unsure,vague,human,General speaking ,False,0.006738118754615912
+R128,R3PBAUAVV90E2U,2026_snapshot,snapshot_2026,flagged,Fakespot only,unsure,personal,unsure,Mixed signals,True,0.00580168776371308
+R129,118545,shared_sample,pre_2021_22,unflagged,none,unsure,personal,human,Personal experience ,False,0.017285710472224446
+R130,31812,shared_sample,pre_2021_22,unflagged,none,unsure,spacing,human,Incorrect spelling ,False,0.017285710472224446
+R131,34379,shared_sample,pre_2021_22,flagged,A only,unsure,generic,human,General speaking ,False,0.0015441700394050839
+R132,123766,shared_sample,pre_2021_22,flagged,Fakespot only,human,negative,human,Personal experience ,True,0.001308027014762019
+R133,87356,shared_sample,pre_2021_22,unflagged,none,human,specific,human,Incorrect spelling ,True,0.017285710472224446
+R134,R21WQP0H7BIWQP,2026_snapshot,snapshot_2026,unflagged,none,human,everyday language,human,Personal experience ,True,0.019873417721518988
+R135,37532,shared_sample,pre_2021_22,unflagged,none,human,specific,human,General writing ,True,0.017285710472224446
+R136,66386,shared_sample,pre_2021_22,unflagged,none,human,negative,human,Personal experience ,True,0.017285710472224446
+R137,23307,shared_sample,pre_2021_22,flagged,2+ detectors,human,personal,unsure,Mixed signals,False,0.001481540802434532
+R138,20977,shared_sample,pre_2021_22,unflagged,none,unsure,vague,human,General speaking ,False,0.017285710472224446
+R139,38274,shared_sample,pre_2021_22,unflagged,none,unsure,vague,human,General speaking ,False,0.017285710472224446
+R140,47791,shared_sample,post_2022_23,unflagged,none,human,spacing,human,Personal experience ,True,0.033724768390698816
+R141,119972,shared_sample,pre_2021_22,unflagged,none,human,personal,human,Incorrect spelling ,True,0.017285710472224446
+R142,4524,shared_sample,pre_2021_22,flagged,Fakespot only,unsure,vague,human,General writing ,False,0.001308027014762019
+R143,147752,shared_sample,post_2022_23,unflagged,none,unsure,vague,human,General speaking ,False,0.033724768390698816
+R144,R28WXXCK15CUK8,2026_snapshot,snapshot_2026,flagged,A only,unsure,generic,human,General writing ,False,0.0081374321880651
+R145,RTCCY5ZU6Y4PL,2026_snapshot,snapshot_2026,unflagged,none,unsure,generic,human,General speaking ,False,0.019873417721518988
+R146,23074,shared_sample,pre_2021_22,flagged,Fakespot only,unsure,generic,human,Personal experience ,False,0.001308027014762019
+R147,128805,shared_sample,post_2022_23,unflagged,none,human,everyday language,human,General writing ,True,0.033724768390698816
+R148,142353,shared_sample,post_2022_23,unflagged,none,human,personal,human,General writing ,True,0.033724768390698816
+R149,66827,shared_sample,pre_2021_22,unflagged,none,human,spacing,human,General writing ,True,0.017285710472224446
+R150,9959,shared_sample,pre_2021_22,unflagged,none,unsure,generic,human,General writing ,False,0.017285710472224446
+R151,40683,shared_sample,pre_2021_22,flagged,Fakespot only,unsure,specific,human,General writing ,False,0.001308027014762019
+R152,12432,shared_sample,pre_2021_22,unflagged,none,human,personal,human,Personal experience ,True,0.017285710472224446
+R153,44733,shared_sample,post_2022_23,flagged,A only,AI,wordy,human,General writing ,False,0.0030150841857081506
+R154,108656,shared_sample,post_2022_23,flagged,Fakespot only,human,negative,human,Personal experience ,True,0.003558500521504387
+R155,118028,shared_sample,pre_2021_22,flagged,HC3 only,unsure,generic,unsure,Mixed signals,True,0.006738118754615912
+R156,R34U92ZK0U2U3,2026_snapshot,snapshot_2026,unflagged,none,human,praise,human,General writing ,True,0.019873417721518988
+R157,105008,shared_sample,pre_2021_22,unflagged,none,unsure,vague,human,General writing ,False,0.017285710472224446
+R158,R2WCEX8ZRD7YO0,2026_snapshot,snapshot_2026,flagged,HC3 only,unsure,contradictory ,human,General writing ,False,0.01160337552742616
+R159,20622,shared_sample,pre_2021_22,unflagged,none,human,negative,human,Personal experience ,True,0.017285710472224446
+R160,56387,shared_sample,pre_2021_22,flagged,HC3 only,unsure,em dash,human,Personal experience ,False,0.006738118754615912
+R161,33528,shared_sample,pre_2021_22,flagged,2+ detectors,unsure,ad-like,AI,Exaggeration,False,0.001481540802434532
+R162,R3D6JHBLEH2YY5,2026_snapshot,snapshot_2026,flagged,A only,unsure,ad-like,human,Personal experience ,False,0.0081374321880651
+R163,24354,shared_sample,post_2022_23,unflagged,none,AI,too much info,unsure,Mixed signals,False,0.033724768390698816
+R164,10267,shared_sample,pre_2021_22,flagged,HC3 only,human,personal,AI,Exaggeration,False,0.006738118754615912
+R165,111140,shared_sample,pre_2021_22,flagged,A only,human,specific,AI,Formal writing,False,0.0015441700394050839
+R166,13768,shared_sample,pre_2021_22,flagged,2+ detectors,human,specific,AI,List of adjectives ,False,0.001481540802434532
+R167,32241,shared_sample,pre_2021_22,unflagged,none,human,typos,human,Incorrect spelling ,True,0.017285710472224446
+R168,130886,shared_sample,pre_2021_22,unflagged,none,human,everyday language,human,Personal experience ,True,0.017285710472224446
+R169,49248,shared_sample,post_2022_23,flagged,A only,human,personal,human,General writing ,True,0.0030150841857081506
+R170,R3KYASGWTWQXT5,2026_snapshot,snapshot_2026,unflagged,none,human,everyday language,unsure,Mixed signals,False,0.019873417721518988
+R171,R3JDJHPLRZ1YST,2026_snapshot,snapshot_2026,flagged,Fakespot only,unsure,vague,human,Personal experience ,False,0.00580168776371308
+R172,92620,shared_sample,pre_2021_22,flagged,2+ detectors,human,typos,AI,Formal writing,False,0.001481540802434532
+R173,RO4UC270NOBB3,2026_snapshot,snapshot_2026,unflagged,none,unsure,list of three,human,General writing ,False,0.019873417721518988
+R174,27719,shared_sample,pre_2021_22,flagged,Fakespot only,unsure,vague,human,Personal experience ,False,0.001308027014762019
+R175,142045,shared_sample,pre_2021_22,unflagged,none,human,specific,human,General writing ,True,0.017285710472224446
+R176,125834,shared_sample,post_2022_23,flagged,Fakespot only,unsure,vague,AI,Formal writing,False,0.003558500521504387
+R177,132801,shared_sample,pre_2021_22,unflagged,none,human,specific,human,General speaking ,True,0.017285710472224446
+R178,66532,shared_sample,pre_2021_22,flagged,Fakespot only,human,personal,human,Personal experience ,True,0.001308027014762019
+R179,129798,shared_sample,pre_2021_22,flagged,2+ detectors,unsure,too much info,unsure,Mixed signals,True,0.001481540802434532
+R180,1013,shared_sample,pre_2021_22,flagged,2+ detectors,human,personal,human,Personal experience ,True,0.001481540802434532
+R181,R34P1ZWM18XAIJ,2026_snapshot,snapshot_2026,flagged,Fakespot only,AI,too much info,AI,Exaggeration,True,0.00580168776371308
+R182,105177,shared_sample,post_2022_23,unflagged,none,human,spacing,human,General writing ,True,0.033724768390698816
+R183,3337,shared_sample,post_2022_23,flagged,Fakespot only,human,praise,human,General writing ,True,0.003558500521504387
+R184,65374,shared_sample,post_2022_23,unflagged,none,human,negative,human,General speaking ,True,0.033724768390698816
+R185,71229,shared_sample,pre_2021_22,unflagged,none,human,negative,human,General writing ,True,0.017285710472224446
+R186,131733,shared_sample,pre_2021_22,flagged,A only,human,personal,AI,Formal writing,False,0.0015441700394050839
+R187,2799,shared_sample,pre_2021_22,flagged,HC3 only,human,personal ,human,General speaking ,True,0.006738118754615912
+R188,R2S5J2KKEX7OB3,2026_snapshot,snapshot_2026,unflagged,none,unsure,ad-like,unsure,Mixed signals,True,0.019873417721518988
+R189,132674,shared_sample,post_2022_23,unflagged,none,human,negative,human,General speaking ,True,0.033724768390698816
+R190,42080,shared_sample,pre_2021_22,flagged,HC3 only,human,negative,human,General writing ,True,0.006738118754615912
+R191,R220MG2WXWPHI4,2026_snapshot,snapshot_2026,unflagged,none,human,specific,human,General speaking ,True,0.019873417721518988
+R192,R1TKHWEYMBM01H,2026_snapshot,snapshot_2026,flagged,A only,AI,TLDR,AI,Formal writing,True,0.0081374321880651
+R193,63516,shared_sample,post_2022_23,flagged,HC3 only,unsure,vague,human,General speaking ,False,0.014254453238439985
+R194,97214,shared_sample,pre_2021_22,flagged,HC3 only,human,slang,human,General speaking ,True,0.006738118754615912
+R195,R1LZWH1U27CI4U,2026_snapshot,snapshot_2026,unflagged,none,human,specific,AI,Exaggeration,False,0.019873417721518988
+R196,97463,shared_sample,pre_2021_22,unflagged,none,human,personal,human,General writing ,True,0.017285710472224446
+R197,R3RFHGDP3BU26H,2026_snapshot,snapshot_2026,unflagged,none,unsure,ad-like,AI,Exaggeration,False,0.019873417721518988
+R198,5173,shared_sample,pre_2021_22,flagged,HC3 only,human,negative,human,General speaking ,True,0.006738118754615912
+R199,85075,shared_sample,post_2022_23,unflagged,none,human,spacing,human,Incorrect spelling ,True,0.033724768390698816
+R200,77435,shared_sample,pre_2021_22,flagged,A only,human,negative,human,General speaking ,True,0.0015441700394050839

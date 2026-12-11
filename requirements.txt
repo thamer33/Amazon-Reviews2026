@@ -6,3 +6,9 @@ statsmodels    # negative binomial regression (sub-problem B)
 scipy          # Wilcoxon test
 torch          # detector inference
 transformers   # off-the-shelf AI-text detectors
+scikit-learn   # sub-problem A: calibration, metrics, stylometric baseline
+safetensors    # sub-problem A: DeBERTa comparison detector
+huggingface_hub
+openai         # sub-problem A: GPT twins (a18, needs OPENAI_API_KEY in local .env)
+anthropic      # sub-problem A: Claude twins (a18, needs ANTHROPIC_API_KEY in local .env)
+mlx-lm; sys_platform == "darwin" and platform_machine == "arm64"   # sub-problem A: local Qwen/Llama twins (a13)

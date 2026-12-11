@@ -9,3 +9,6 @@ __pycache__/
 
 # exported CSVs for Student A (shared via the data-export branch)
 exports/
+
+# API keys (sub-problem A): never commit
+.env
