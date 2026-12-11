@@ -1,0 +1,18 @@
+{
+ "threshold_raw": 0.9959949254989624,
+ "device": "mps",
+ "unverified": {
+  "n": 56821,
+  "n_in_training": 86,
+  "flag_rate_all": 0.01891906161454392,
+  "flag_rate_pre": 0.015637047031611413,
+  "flag_rate_post": 0.027903617621955222
+ },
+ "panel": {
+  "n": 20921,
+  "n_in_training": 30,
+  "flag_rate_all": 0.01142392811051097,
+  "flag_rate_pre": 0.00977549498798774,
+  "flag_rate_post": 0.013718820861678005
+ }
+}
