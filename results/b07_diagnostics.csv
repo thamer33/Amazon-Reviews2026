@@ -1,0 +1,4 @@
+detector,n,flagged_pre,flagged_post,corr_score_rating_pre,corr_score_loglen_pre,corr_score_votes_pre
+fakespot,54448,0.0288,0.0438,-0.0765,-0.0533,-0.0402
+hc3,54448,0.0943,0.1066,0.0982,-0.0282,-0.0574
+lama,54424,0.0096,0.0193,0.0096,-0.1558,-0.0518
