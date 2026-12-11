@@ -1,0 +1,286 @@
+detector,test,slice,metric,value
+ours,synthetic_unseen_family,Claude,auroc,0.997
+ours,synthetic_unseen_family,Claude,tpr_at_1pct_fpr_test,0.915
+ours,synthetic_unseen_family,Claude,recall_scratch_at_threshold,0.988
+ours,synthetic_unseen_family,Claude,recall_rewrite_at_threshold,0.89
+ours,synthetic_unseen_family,Claude,recall_notes_at_threshold,1.0
+stylometric_lr,synthetic,Claude,auroc,0.94
+stylometric_lr,synthetic,Claude,tpr_at_1pct_fpr_test,0.262
+stylometric_lr,synthetic,Claude,recall_scratch_at_threshold,0.407
+stylometric_lr,synthetic,Claude,recall_rewrite_at_threshold,0.13
+stylometric_lr,synthetic,Claude,recall_notes_at_threshold,0.267
+fakespot,synthetic,Claude,auroc,0.931
+fakespot,synthetic,Claude,tpr_at_1pct_fpr_test,0.395
+fakespot,synthetic,Claude,recall_scratch_at_threshold,0.41
+fakespot,synthetic,Claude,recall_rewrite_at_threshold,0.354
+fakespot,synthetic,Claude,recall_notes_at_threshold,0.486
+hc3,synthetic,Claude,auroc,0.847
+hc3,synthetic,Claude,tpr_at_1pct_fpr_test,0.06
+hc3,synthetic,Claude,recall_scratch_at_threshold,0.072
+hc3,synthetic,Claude,recall_rewrite_at_threshold,0.061
+hc3,synthetic,Claude,recall_notes_at_threshold,0.029
+ours,synthetic_unseen_family,GPT,auroc,0.95
+ours,synthetic_unseen_family,GPT,tpr_at_1pct_fpr_test,0.567
+ours,synthetic_unseen_family,GPT,recall_scratch_at_threshold,0.919
+ours,synthetic_unseen_family,GPT,recall_rewrite_at_threshold,0.134
+ours,synthetic_unseen_family,GPT,recall_notes_at_threshold,0.868
+stylometric_lr,synthetic,GPT,auroc,0.884
+stylometric_lr,synthetic,GPT,tpr_at_1pct_fpr_test,0.328
+stylometric_lr,synthetic,GPT,recall_scratch_at_threshold,0.571
+stylometric_lr,synthetic,GPT,recall_rewrite_at_threshold,0.174
+stylometric_lr,synthetic,GPT,recall_notes_at_threshold,0.286
+fakespot,synthetic,GPT,auroc,0.888
+fakespot,synthetic,GPT,tpr_at_1pct_fpr_test,0.201
+fakespot,synthetic,GPT,recall_scratch_at_threshold,0.297
+fakespot,synthetic,GPT,recall_rewrite_at_threshold,0.037
+fakespot,synthetic,GPT,recall_notes_at_threshold,0.368
+hc3,synthetic,GPT,auroc,0.856
+hc3,synthetic,GPT,tpr_at_1pct_fpr_test,0.098
+hc3,synthetic,GPT,recall_scratch_at_threshold,0.135
+hc3,synthetic,GPT,recall_rewrite_at_threshold,0.024
+hc3,synthetic,GPT,recall_notes_at_threshold,0.184
+ours,synthetic_unseen_family,Llama,auroc,0.999
+ours,synthetic_unseen_family,Llama,tpr_at_1pct_fpr_test,0.982
+ours,synthetic_unseen_family,Llama,recall_scratch_at_threshold,0.988
+ours,synthetic_unseen_family,Llama,recall_rewrite_at_threshold,1.0
+ours,synthetic_unseen_family,Llama,recall_notes_at_threshold,0.938
+stylometric_lr,synthetic,Llama,auroc,0.981
+stylometric_lr,synthetic,Llama,tpr_at_1pct_fpr_test,0.649
+stylometric_lr,synthetic,Llama,recall_scratch_at_threshold,0.667
+stylometric_lr,synthetic,Llama,recall_rewrite_at_threshold,0.714
+stylometric_lr,synthetic,Llama,recall_notes_at_threshold,0.593
+fakespot,synthetic,Llama,auroc,0.975
+fakespot,synthetic,Llama,tpr_at_1pct_fpr_test,0.751
+fakespot,synthetic,Llama,recall_scratch_at_threshold,0.805
+fakespot,synthetic,Llama,recall_rewrite_at_threshold,0.786
+fakespot,synthetic,Llama,recall_notes_at_threshold,0.575
+hc3,synthetic,Llama,auroc,0.812
+hc3,synthetic,Llama,tpr_at_1pct_fpr_test,0.015
+hc3,synthetic,Llama,recall_scratch_at_threshold,0.018
+hc3,synthetic,Llama,recall_rewrite_at_threshold,0.006
+hc3,synthetic,Llama,recall_notes_at_threshold,0.025
+ours,synthetic_unseen_family,Qwen,auroc,0.996
+ours,synthetic_unseen_family,Qwen,tpr_at_1pct_fpr_test,0.919
+ours,synthetic_unseen_family,Qwen,recall_scratch_at_threshold,0.953
+ours,synthetic_unseen_family,Qwen,recall_rewrite_at_threshold,0.914
+ours,synthetic_unseen_family,Qwen,recall_notes_at_threshold,0.891
+stylometric_lr,synthetic,Qwen,auroc,0.951
+stylometric_lr,synthetic,Qwen,tpr_at_1pct_fpr_test,0.413
+stylometric_lr,synthetic,Qwen,recall_scratch_at_threshold,0.515
+stylometric_lr,synthetic,Qwen,recall_rewrite_at_threshold,0.354
+stylometric_lr,synthetic,Qwen,recall_notes_at_threshold,0.565
+fakespot,synthetic,Qwen,auroc,0.96
+fakespot,synthetic,Qwen,tpr_at_1pct_fpr_test,0.666
+fakespot,synthetic,Qwen,recall_scratch_at_threshold,0.682
+fakespot,synthetic,Qwen,recall_rewrite_at_threshold,0.713
+fakespot,synthetic,Qwen,recall_notes_at_threshold,0.542
+hc3,synthetic,Qwen,auroc,0.803
+hc3,synthetic,Qwen,tpr_at_1pct_fpr_test,0.048
+hc3,synthetic,Qwen,recall_scratch_at_threshold,0.059
+hc3,synthetic,Qwen,recall_rewrite_at_threshold,0.031
+hc3,synthetic,Qwen,recall_notes_at_threshold,0.036
+fakespot,synthetic,SmolLM,auroc,0.888
+fakespot,synthetic,SmolLM,tpr_at_1pct_fpr_test,0.462
+fakespot,synthetic,SmolLM,recall_scratch_at_threshold,0.505
+fakespot,synthetic,SmolLM,recall_rewrite_at_threshold,0.407
+fakespot,synthetic,SmolLM,recall_notes_at_threshold,0.476
+hc3,synthetic,SmolLM,auroc,0.847
+hc3,synthetic,SmolLM,tpr_at_1pct_fpr_test,0.127
+hc3,synthetic,SmolLM,recall_scratch_at_threshold,0.157
+hc3,synthetic,SmolLM,recall_rewrite_at_threshold,0.063
+hc3,synthetic,SmolLM,recall_notes_at_threshold,0.152
+fakespot,synthetic,TinyLlama,auroc,0.93
+fakespot,synthetic,TinyLlama,tpr_at_1pct_fpr_test,0.731
+fakespot,synthetic,TinyLlama,recall_scratch_at_threshold,1.0
+fakespot,synthetic,TinyLlama,recall_rewrite_at_threshold,0.514
+fakespot,synthetic,TinyLlama,recall_notes_at_threshold,1.0
+hc3,synthetic,TinyLlama,auroc,0.855
+hc3,synthetic,TinyLlama,tpr_at_1pct_fpr_test,0.254
+hc3,synthetic,TinyLlama,recall_scratch_at_threshold,0.3
+hc3,synthetic,TinyLlama,recall_rewrite_at_threshold,0.189
+hc3,synthetic,TinyLlama,recall_notes_at_threshold,0.2
+desklib,synthetic,Claude,auroc,0.9033923076923076
+desklib,synthetic,Claude,tpr_at_1pct,0.225
+desklib,synthetic,Claude,tpr_at_default,0.88
+desklib,synthetic,Claude,rec_scratch_at_1pct,0.25301204819277107
+desklib,synthetic,Claude,rec_rewrite_at_1pct,0.12195121951219512
+desklib,synthetic,Claude,rec_notes_at_1pct,0.4
+desklib,synthetic,GPT,auroc,0.8162879684418145
+desklib,synthetic,GPT,tpr_at_1pct,0.18461538461538463
+desklib,synthetic,GPT,tpr_at_default,0.6871794871794872
+desklib,synthetic,GPT,rec_scratch_at_1pct,0.2702702702702703
+desklib,synthetic,GPT,rec_rewrite_at_1pct,0.03614457831325301
+desklib,synthetic,GPT,rec_notes_at_1pct,0.34210526315789475
+desklib,synthetic,Llama,auroc,0.9535596153846154
+desklib,synthetic,Llama,tpr_at_1pct,0.54
+desklib,synthetic,Llama,tpr_at_default,0.9475
+desklib,synthetic,Llama,rec_scratch_at_1pct,0.6707317073170732
+desklib,synthetic,Llama,rec_rewrite_at_1pct,0.48717948717948717
+desklib,synthetic,Llama,rec_notes_at_1pct,0.375
+desklib,synthetic,Qwen,auroc,0.9043096153846153
+desklib,synthetic,Qwen,tpr_at_1pct,0.2825
+desklib,synthetic,Qwen,tpr_at_default,0.865
+desklib,synthetic,Qwen,rec_scratch_at_1pct,0.3790849673202614
+desklib,synthetic,Qwen,rec_rewrite_at_1pct,0.17177914110429449
+desklib,synthetic,Qwen,rec_notes_at_1pct,0.32142857142857145
+fast_detectgpt,synthetic,Claude,auroc,0.6903884615384616
+fast_detectgpt,synthetic,Claude,tpr_at_1pct,0.04
+fast_detectgpt,synthetic,Claude,rec_scratch_at_1pct,0.07228915662650602
+fast_detectgpt,synthetic,Claude,rec_rewrite_at_1pct,0.012195121951219513
+fast_detectgpt,synthetic,Claude,rec_notes_at_1pct,0.02857142857142857
+fast_detectgpt,synthetic,GPT,auroc,0.7193530571992112
+fast_detectgpt,synthetic,GPT,tpr_at_1pct,0.020512820512820513
+fast_detectgpt,synthetic,GPT,rec_scratch_at_1pct,0.0
+fast_detectgpt,synthetic,GPT,rec_rewrite_at_1pct,0.04819277108433735
+fast_detectgpt,synthetic,GPT,rec_notes_at_1pct,0.0
+fast_detectgpt,synthetic,Llama,auroc,0.6839249999999999
+fast_detectgpt,synthetic,Llama,tpr_at_1pct,0.07
+fast_detectgpt,synthetic,Llama,rec_scratch_at_1pct,0.11585365853658537
+fast_detectgpt,synthetic,Llama,rec_rewrite_at_1pct,0.019230769230769232
+fast_detectgpt,synthetic,Llama,rec_notes_at_1pct,0.075
+fast_detectgpt,synthetic,Qwen,auroc,0.6702038461538462
+fast_detectgpt,synthetic,Qwen,tpr_at_1pct,0.07
+fast_detectgpt,synthetic,Qwen,rec_scratch_at_1pct,0.11764705882352941
+fast_detectgpt,synthetic,Qwen,rec_rewrite_at_1pct,0.024539877300613498
+fast_detectgpt,synthetic,Qwen,rec_notes_at_1pct,0.07142857142857142
+ours,placebo_prevalence,main sample 30+ words,placebo_fpr,0.009690492035653782
+ours,placebo_prevalence,main sample 30+ words,tpr_unseen,0.858307228922484
+ours,placebo_prevalence,main sample 30+ words,post_flag_rate,0.017025985275599644
+ours,placebo_prevalence,main sample 30+ words,corrected_post_share,0.008644059115374374
+ours,placebo_prevalence,main sample 30+ words,corr_rating_pre,0.023691287527911466
+ours,placebo_prevalence,main sample 30+ words,corr_loglen_pre,-0.02789304443840617
+ours,placebo_prevalence,main sample 30+ words,corrected_post_ci_low,0.005715511702133088
+ours,placebo_prevalence,main sample 30+ words,corrected_post_ci_high,0.0111495760830258
+fakespot@0.5,placebo_prevalence,main sample 30+ words,placebo_fpr,0.02855270551272965
+fakespot@0.5,placebo_prevalence,main sample 30+ words,tpr_unseen,0.6405644660404156
+fakespot@0.5,placebo_prevalence,main sample 30+ words,post_flag_rate,0.04122753298836277
+fakespot@0.5,placebo_prevalence,main sample 30+ words,corrected_post_share,0.02071010443443879
+fakespot@0.5,placebo_prevalence,main sample 30+ words,corr_rating_pre,0.02245529315921204
+fakespot@0.5,placebo_prevalence,main sample 30+ words,corr_loglen_pre,0.03036447283635151
+fakespot@0.5,placebo_prevalence,main sample 30+ words,corrected_post_ci_low,0.014416495204176632
+fakespot@0.5,placebo_prevalence,main sample 30+ words,corrected_post_ci_high,0.027042068330159673
+hc3@0.5,placebo_prevalence,main sample 30+ words,placebo_fpr,0.09436381132283223
+hc3@0.5,placebo_prevalence,main sample 30+ words,tpr_unseen,0.30797366005850335
+hc3@0.5,placebo_prevalence,main sample 30+ words,post_flag_rate,0.11504029732657098
+hc3@0.5,placebo_prevalence,main sample 30+ words,corrected_post_share,0.09679556502717539
+hc3@0.5,placebo_prevalence,main sample 30+ words,corr_rating_pre,0.052794198702544565
+hc3@0.5,placebo_prevalence,main sample 30+ words,corr_loglen_pre,-0.08070360623330404
+hc3@0.5,placebo_prevalence,main sample 30+ words,corrected_post_ci_low,0.06531833382160139
+hc3@0.5,placebo_prevalence,main sample 30+ words,corrected_post_ci_high,0.1329195521874912
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,placebo_fpr,0.007282110196731207
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,tpr_unseen,0.5044652449334726
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,post_flag_rate,0.016104794874855374
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,corrected_post_share,0.017745341830220734
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,corr_rating_pre,0.019773502511723526
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,corr_loglen_pre,0.02750856428633839
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,corrected_post_ci_low,0.0132186426874735
+fakespot@1%FPR,placebo_prevalence,main sample 30+ words,corrected_post_ci_high,0.022254025804141826
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,placebo_fpr,0.01568027836627576
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,tpr_unseen,0.053909118008497785
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,post_flag_rate,0.02253888462492146
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,corrected_post_share,0.1794092188733524
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,corr_rating_pre,0.031925763930553644
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,corr_loglen_pre,-0.05455255046677967
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,corrected_post_ci_low,0.09706789635295013
+hc3@1%FPR,placebo_prevalence,main sample 30+ words,corrected_post_ci_high,0.3182990868858547
+ours,robustness_fpr_pre,len_band=30-60,fpr,0.011297112350584296
+ours,robustness_fpr_pre,len_band=61-150,fpr,0.007843392927571052
+ours,robustness_fpr_pre,len_band=150+,fpr,0.0023494405464121668
+ours,robustness_fpr_pre,rating=1.0,fpr,0.006771689230159346
+ours,robustness_fpr_pre,rating=2.0,fpr,0.005616059184349572
+ours,robustness_fpr_pre,rating=3.0,fpr,0.005427749585018153
+ours,robustness_fpr_pre,rating=4.0,fpr,0.008549819666922575
+ours,robustness_fpr_pre,rating=5.0,fpr,0.012045178113535735
+ours,robustness_fpr_pre,verified_purchase=False,fpr,0.016317177439172933
+ours,robustness_fpr_pre,verified_purchase=True,fpr,0.008513963492552264
+fakespot@0.5,robustness_fpr_pre,len_band=30-60,fpr,0.023714089445096932
+fakespot@0.5,robustness_fpr_pre,len_band=61-150,fpr,0.03671719605407838
+fakespot@0.5,robustness_fpr_pre,len_band=150+,fpr,0.035085114110047715
+fakespot@0.5,robustness_fpr_pre,rating=1.0,fpr,0.022462163662805255
+fakespot@0.5,robustness_fpr_pre,rating=2.0,fpr,0.024269348165821828
+fakespot@0.5,robustness_fpr_pre,rating=3.0,fpr,0.022099331788849434
+fakespot@0.5,robustness_fpr_pre,rating=4.0,fpr,0.030125127181793273
+fakespot@0.5,robustness_fpr_pre,rating=5.0,fpr,0.03159671538764626
+fakespot@0.5,robustness_fpr_pre,verified_purchase=False,fpr,0.04623313202711175
+fakespot@0.5,robustness_fpr_pre,verified_purchase=True,fpr,0.025413651041042703
+hc3@0.5,robustness_fpr_pre,len_band=30-60,fpr,0.10798185526218937
+hc3@0.5,robustness_fpr_pre,len_band=61-150,fpr,0.07391198882931294
+hc3@0.5,robustness_fpr_pre,len_band=150+,fpr,0.06085067791949664
+hc3@0.5,robustness_fpr_pre,rating=1.0,fpr,0.060738454518517865
+hc3@0.5,robustness_fpr_pre,rating=2.0,fpr,0.07195116867730093
+hc3@0.5,robustness_fpr_pre,rating=3.0,fpr,0.09237417163695284
+hc3@0.5,robustness_fpr_pre,rating=4.0,fpr,0.11658860360743051
+hc3@0.5,robustness_fpr_pre,rating=5.0,fpr,0.1021919187158682
+hc3@0.5,robustness_fpr_pre,verified_purchase=False,fpr,0.15616459061730784
+hc3@0.5,robustness_fpr_pre,verified_purchase=True,fpr,0.08339145087438626
+fakespot@1%FPR,robustness_fpr_pre,len_band=30-60,fpr,0.005520634217925505
+fakespot@1%FPR,robustness_fpr_pre,len_band=61-150,fpr,0.010061207681046192
+fakespot@1%FPR,robustness_fpr_pre,len_band=150+,fpr,0.010816615232057151
+fakespot@1%FPR,robustness_fpr_pre,rating=1.0,fpr,0.0049884333956270515
+fakespot@1%FPR,robustness_fpr_pre,rating=2.0,fpr,0.004984726260417124
+fakespot@1%FPR,robustness_fpr_pre,rating=3.0,fpr,0.0033505067041675455
+fakespot@1%FPR,robustness_fpr_pre,rating=4.0,fpr,0.0077988092233831465
+fakespot@1%FPR,robustness_fpr_pre,rating=5.0,fpr,0.00879519841869494
+fakespot@1%FPR,robustness_fpr_pre,verified_purchase=False,fpr,0.01463993206205028
+fakespot@1%FPR,robustness_fpr_pre,verified_purchase=True,fpr,0.005975772727472876
+hc3@1%FPR,robustness_fpr_pre,len_band=30-60,fpr,0.019816485575621975
+hc3@1%FPR,robustness_fpr_pre,len_band=61-150,fpr,0.008967187413611763
+hc3@1%FPR,robustness_fpr_pre,len_band=150+,fpr,0.008502478331577024
+hc3@1%FPR,robustness_fpr_pre,rating=1.0,fpr,0.0072785400041397216
+hc3@1%FPR,robustness_fpr_pre,rating=2.0,fpr,0.00948153796231195
+hc3@1%FPR,robustness_fpr_pre,rating=3.0,fpr,0.015652302950103572
+hc3@1%FPR,robustness_fpr_pre,rating=4.0,fpr,0.02053052498257917
+hc3@1%FPR,robustness_fpr_pre,rating=5.0,fpr,0.017793060935847416
+hc3@1%FPR,robustness_fpr_pre,verified_purchase=False,fpr,0.026420329802205253
+hc3@1%FPR,robustness_fpr_pre,verified_purchase=True,fpr,0.013773446172002725
+desklib,placebo_prevalence,"5,000-review subsample",threshold_1pct,0.9894685357809067
+desklib,placebo_prevalence,"5,000-review subsample",default_cutoff,0.5
+desklib,placebo_prevalence,"5,000-review subsample",test_human_fpr_at_thr,0.007692307692307693
+desklib,placebo_prevalence,"5,000-review subsample",test_human_fpr_at_default,0.23692307692307693
+desklib,placebo_prevalence,"5,000-review subsample",tpr_mean_families_at_1pct,0.3080288461538462
+desklib,placebo_prevalence,"5,000-review subsample",placebo_fpr_1pct,0.0061023328280710295
+desklib,placebo_prevalence,"5,000-review subsample",post_flag_1pct,0.011662615590090472
+desklib,placebo_prevalence,"5,000-review subsample",tpr_mean_1pct,0.3080288461538462
+desklib,placebo_prevalence,"5,000-review subsample",corrected_post_share_1pct,0.01841601355499364
+desklib,placebo_prevalence,"5,000-review subsample",placebo_fpr_default,0.24319253944722913
+desklib,placebo_prevalence,"5,000-review subsample",post_flag_default,0.25927283531582823
+desklib,placebo_prevalence,"5,000-review subsample",tpr_mean_default,0.8449198717948718
+desklib,placebo_prevalence,"5,000-review subsample",corrected_post_share_default,0.02672355900115379
+desklib,placebo_prevalence,"5,000-review subsample",corr_rating_pre,0.13743196583483078
+desklib,placebo_prevalence,"5,000-review subsample",corr_loglen_pre,-0.34256122792110355
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",threshold_1pct,1.3135718262195577
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",test_human_fpr_at_thr,0.016153846153846154
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",tpr_mean_families_at_1pct,0.050128205128205136
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",placebo_fpr_1pct,0.013797996932005417
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",post_flag_1pct,0.01188779295568255
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",tpr_mean_1pct,0.050128205128205136
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",corrected_post_share_1pct,0.0
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",corr_rating_pre,0.05053136140124098
+fast_detectgpt,placebo_prevalence,"5,000-review subsample",corr_loglen_pre,-0.09851338677693286
+desklib,robustness_fpr_pre,len_band=30-60 (subsample),fpr_at_1pct,0.006252218494125509
+desklib,robustness_fpr_pre,len_band=61-150 (subsample),fpr_at_1pct,0.005422677677621252
+desklib,robustness_fpr_pre,len_band=150+ (subsample),fpr_at_1pct,0.008769389514739288
+desklib,robustness_fpr_pre,rating=1.0 (subsample),fpr_at_1pct,0.0
+desklib,robustness_fpr_pre,rating=2.0 (subsample),fpr_at_1pct,0.005369002111600424
+desklib,robustness_fpr_pre,rating=3.0 (subsample),fpr_at_1pct,0.0
+desklib,robustness_fpr_pre,rating=4.0 (subsample),fpr_at_1pct,0.007383718848899835
+desklib,robustness_fpr_pre,rating=5.0 (subsample),fpr_at_1pct,0.008677734831237701
+desklib,robustness_fpr_pre,verified_purchase=False (subsample),fpr_at_1pct,0.005761919370541189
+desklib,robustness_fpr_pre,verified_purchase=True (subsample),fpr_at_1pct,0.006160662969980366
+fast_detectgpt,robustness_fpr_pre,len_band=30-60 (subsample),fpr_at_1pct,0.015851732354844137
+fast_detectgpt,robustness_fpr_pre,len_band=61-150 (subsample),fpr_at_1pct,0.011869643264250667
+fast_detectgpt,robustness_fpr_pre,len_band=150+ (subsample),fpr_at_1pct,0.0
+fast_detectgpt,robustness_fpr_pre,rating=1.0 (subsample),fpr_at_1pct,0.008453765807614805
+fast_detectgpt,robustness_fpr_pre,rating=2.0 (subsample),fpr_at_1pct,0.010803358856936986
+fast_detectgpt,robustness_fpr_pre,rating=3.0 (subsample),fpr_at_1pct,0.00460189232781318
+fast_detectgpt,robustness_fpr_pre,rating=4.0 (subsample),fpr_at_1pct,0.02291797638074229
+fast_detectgpt,robustness_fpr_pre,rating=5.0 (subsample),fpr_at_1pct,0.015311205688706777
+fast_detectgpt,robustness_fpr_pre,verified_purchase=False (subsample),fpr_at_1pct,0.008891161446946341
+fast_detectgpt,robustness_fpr_pre,verified_purchase=True (subsample),fpr_at_1pct,0.014638787458461559
+ours,hand_labels,200 blind labels,accuracy,
+fakespot,hand_labels,200 blind labels,accuracy,
+hc3,hand_labels,200 blind labels,accuracy,
+stylometric_lr,hand_labels,200 blind labels,accuracy,
+fast_detectgpt,hand_labels,200 blind labels,accuracy,
+desklib,hand_labels,200 blind labels,accuracy,
+binoculars,hand_labels,200 blind labels,accuracy,

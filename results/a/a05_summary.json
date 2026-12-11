@@ -1,0 +1,20 @@
+{
+  "A_finetuned_roberta": {
+    "placebo_flag_rate": 0.031217391304347825,
+    "tpr_unseen": 0.9571428571428572,
+    "post_flag_rate": 0.0396,
+    "corr_with_rating_pre": 0.018835827885003216
+  },
+  "fakespot": {
+    "placebo_flag_rate": 0.03939130434782609,
+    "tpr_unseen": 0.8,
+    "post_flag_rate": 0.0546,
+    "corr_with_rating_pre": -0.00041091400010839665
+  },
+  "hc3": {
+    "placebo_flag_rate": 0.06747826086956522,
+    "tpr_unseen": 0.45714285714285713,
+    "post_flag_rate": 0.0804,
+    "corr_with_rating_pre": 0.05880964411627923
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "A": {
+    "placebo_flag_rate": 0.03176676086966661,
+    "post_flag_rate": 0.04159293198769716,
+    "corrected_post_share": 0.010618570284670135,
+    "corr_with_rating_pre": 0.03146351947008624,
+    "corr_with_length_pre": -0.032301083558507256
+  },
+  "fakespot": {
+    "placebo_flag_rate": 0.028552705512729648,
+    "post_flag_rate": 0.04122753298836277,
+    "corrected_post_share": 0.016429933148002337,
+    "corr_with_rating_pre": 0.012791380366502642,
+    "corr_with_length_pre": 0.03329596202844994
+  },
+  "hc3": {
+    "placebo_flag_rate": 0.09436381132283223,
+    "post_flag_rate": 0.11504029732657098,
+    "corrected_post_share": 0.05699470860286782,
+    "corr_with_rating_pre": 0.06968436240132911,
+    "corr_with_length_pre": -0.08042926986485044
+  },
+  "kappa": {
+    "A~fakespot": 0.20628201268914492,
+    "A~hc3": 0.10211054526531571,
+    "fakespot~hc3": 0.10884978330240447
+  },
+  "n_scored": 54448,
+  "n_eval": 54424
+}

@@ -1,0 +1,75 @@
+{
+  "A": {
+    "placebo_fpr": 0.009690492035653782,
+    "tpr_unseen": 0.858307228922484,
+    "post_flag_rate": 0.017025985275599644,
+    "corrected_post_share": 0.008644059115374374,
+    "corrected_post_ci": [
+      0.005715511702133088,
+      0.0111495760830258
+    ],
+    "corr_rating_pre": 0.023691287527911466,
+    "corr_loglen_pre": -0.02789304443840617
+  },
+  "fakespot@0.5": {
+    "placebo_fpr": 0.02855270551272965,
+    "tpr_unseen": 0.6405644660404156,
+    "post_flag_rate": 0.04122753298836277,
+    "corrected_post_share": 0.02071010443443879,
+    "corrected_post_ci": [
+      0.014416495204176632,
+      0.027042068330159673
+    ],
+    "corr_rating_pre": 0.02245529315921204,
+    "corr_loglen_pre": 0.03036447283635151
+  },
+  "hc3@0.5": {
+    "placebo_fpr": 0.09436381132283223,
+    "tpr_unseen": 0.30797366005850335,
+    "post_flag_rate": 0.11504029732657098,
+    "corrected_post_share": 0.09679556502717539,
+    "corrected_post_ci": [
+      0.06531833382160139,
+      0.1329195521874912
+    ],
+    "corr_rating_pre": 0.052794198702544565,
+    "corr_loglen_pre": -0.08070360623330404
+  },
+  "fakespot@1%FPR": {
+    "placebo_fpr": 0.007282110196731207,
+    "tpr_unseen": 0.5044652449334726,
+    "post_flag_rate": 0.016104794874855374,
+    "corrected_post_share": 0.017745341830220734,
+    "corrected_post_ci": [
+      0.0132186426874735,
+      0.022254025804141826
+    ],
+    "corr_rating_pre": 0.019773502511723526,
+    "corr_loglen_pre": 0.02750856428633839
+  },
+  "hc3@1%FPR": {
+    "placebo_fpr": 0.01568027836627576,
+    "tpr_unseen": 0.053909118008497785,
+    "post_flag_rate": 0.02253888462492146,
+    "corrected_post_share": 0.1794092188733524,
+    "corrected_post_ci": [
+      0.09706789635295013,
+      0.3182990868858547
+    ],
+    "corr_rating_pre": 0.031925763930553644,
+    "corr_loglen_pre": -0.05455255046677967
+  },
+  "mixture": {
+    "vocab_size": 1464,
+    "n_human_ref": 4000,
+    "n_ai_ref": 2695,
+    "alpha_pre": 0.014,
+    "alpha_post": 0.025,
+    "alpha_post_minus_pre": 0.011000000000000001
+  },
+  "kappa": {
+    "A~fakespot@0.5": 0.22505037442735087,
+    "A~hc3@0.5": 0.06316610299639669,
+    "fakespot@0.5~hc3@0.5": 0.10884978330240447
+  }
+}

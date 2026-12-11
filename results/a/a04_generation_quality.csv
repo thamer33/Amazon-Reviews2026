@@ -1,0 +1,10 @@
+generator,mode,size,mean
+phi,notes,62,0.177
+phi,rewrite,111,0.351
+phi,scratch,127,0.157
+qwen,notes,129,0.899
+qwen,rewrite,252,0.881
+qwen,scratch,219,0.922
+smol,notes,121,0.876
+smol,rewrite,240,0.788
+smol,scratch,239,0.891
