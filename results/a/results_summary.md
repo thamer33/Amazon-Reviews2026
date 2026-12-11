@@ -14,6 +14,7 @@ The `labelling/` folder (the blind hand labels) was not opened or used anywhere.
 | Claude Haiku 5.5 (Anthropic API) | 200 generated, 200 kept; cost $0.015 | `a18_generate_twins_api.py` → `data/ai_final_claude.parquet`, `results/logs/a18_claude.log` |
 | Pilot twins (also used in training) | Qwen2.5-1.5B 600/535, SmolLM2 600/504, TinyLlama 300/67 | `a14_train_final.py` (the generation_quality field) |
 | Total API cost | about $0.13 | logs above |
+| Handoff for B (agreed format) | `results/scores/a_scores.parquet` (review_id, a_score, a_flag; 684 flagged) and `b_scores_lama.parquet` (review_id, ai_score) | `a24_handoff.py` |
 | Training set after matching on rating × 5 length bands | 3,864 reviews (1,932 human, 1,932 AI). Star mix is the same on both sides: 14.0 / 7.5 / 9.6 / 12.6 / 56.3% | `a14_train_final.py`, `results/a20_rating_mix.csv` |
 
 ## 2. Exploratory analysis of the twins
@@ -147,6 +148,38 @@ On the 5,000-review shared-sample subsample (2,500 pre-ChatGPT and 2,500 post-Ch
 - Its correlation with rating on pre-ChatGPT reviews is 0.05.
 
 Conclusion: a zero-shot detector does not work on review-length text, which justifies the supervised, twin-trained detector.
+
+## 7b. Two more comparison detectors (`a22_extra_detectors.py`, `a23_eval_extra.py` → `results/a23_extra_by_family.csv`, `a23_extra_summary.json`, `a23_extra_robustness.csv`)
+
+Scored on the same 8,495 texts as Fast-DetectGPT. Each detector's 1% threshold is set on 1,000 calibration humans.
+
+**DeBERTa** (`desklib/ai-text-detector-v1.01`, DeBERTa-v3-large fine-tuned on RAID, MIT licence):
+
+| Family | AUROC | TPR at own 1% FPR | TPR at 0.5 cut-off | Rewrite recall at 1% |
+|---|---|---|---|---|
+| Qwen | 0.904 | 28.2% | 86.5% | 17.2% |
+| Llama | 0.954 | 54.0% | 94.8% | 48.7% |
+| GPT | 0.816 | 18.5% | 68.7% | 3.6% |
+| Claude | 0.903 | 22.5% | 88.0% | 12.2% |
+
+- Test-human false-positive rate: 0.8% at its 1% threshold, but **23.7% at the 0.5 cut-off**.
+- On the subsample, the placebo false-positive rate is 0.61% and the post-ChatGPT flag rate 1.17%. Corrected share: 1.8%, but sensitivity is only 31%, so the estimate is very uncertain.
+- **Length bias:** on pre-ChatGPT reviews its score correlates **−0.34** with log length (ours −0.03) and 0.14 with rating.
+
+**Binoculars** (observer Qwen2.5-1.5B, performer Qwen2.5-1.5B-Instruct; up to 256 tokens):
+
+| Family | AUROC | TPR at own 1% FPR | TPR at the published low-FPR cut-off (0.8536) |
+|---|---|---|---|
+| Qwen | 0.673 | 9.5% | 12.5% |
+| Llama | 0.682 | 5.8% | 10.0% |
+| GPT | 0.729 | 4.1% | 8.2% |
+| Claude | 0.708 | 4.5% | 7.5% |
+
+- On the subsample it flags 1.67% of pre-ChatGPT reviews and 1.21% after, so it sees **no rise**, like Fast-DetectGPT.
+- Correlation with rating 0.04 and with log length 0.07.
+- Its published cut-off was calibrated for Falcon-7B. With our small Qwen pair it gives a 3.5% false-positive rate on test humans.
+
+**Ours on the same subsample:** placebo false-positive rate 1.00%, post-ChatGPT flag rate 1.60%.
 
 ## 8. Training curves (`a19_training_curves.py` → `results/a19_training_curves.csv`; figure `paper/figures/fig_training_curves.pdf` from `a21_paper_figures.py`)
 

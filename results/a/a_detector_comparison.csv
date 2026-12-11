@@ -123,6 +123,30 @@ desklib,synthetic,Qwen,tpr_at_default,0.865
 desklib,synthetic,Qwen,rec_scratch_at_1pct,0.3790849673202614
 desklib,synthetic,Qwen,rec_rewrite_at_1pct,0.17177914110429449
 desklib,synthetic,Qwen,rec_notes_at_1pct,0.32142857142857145
+binoculars,synthetic,Claude,auroc,0.7075576923076924
+binoculars,synthetic,Claude,tpr_at_1pct,0.045
+binoculars,synthetic,Claude,tpr_at_default,0.075
+binoculars,synthetic,Claude,rec_scratch_at_1pct,0.060240963855421686
+binoculars,synthetic,Claude,rec_rewrite_at_1pct,0.036585365853658534
+binoculars,synthetic,Claude,rec_notes_at_1pct,0.02857142857142857
+binoculars,synthetic,GPT,auroc,0.7293767258382643
+binoculars,synthetic,GPT,tpr_at_1pct,0.041025641025641026
+binoculars,synthetic,GPT,tpr_at_default,0.08205128205128205
+binoculars,synthetic,GPT,rec_scratch_at_1pct,0.02702702702702703
+binoculars,synthetic,GPT,rec_rewrite_at_1pct,0.07228915662650602
+binoculars,synthetic,GPT,rec_notes_at_1pct,0.0
+binoculars,synthetic,Llama,auroc,0.6818153846153846
+binoculars,synthetic,Llama,tpr_at_1pct,0.0575
+binoculars,synthetic,Llama,tpr_at_default,0.1
+binoculars,synthetic,Llama,rec_scratch_at_1pct,0.11585365853658537
+binoculars,synthetic,Llama,rec_rewrite_at_1pct,0.0
+binoculars,synthetic,Llama,rec_notes_at_1pct,0.05
+binoculars,synthetic,Qwen,auroc,0.6725634615384615
+binoculars,synthetic,Qwen,tpr_at_1pct,0.095
+binoculars,synthetic,Qwen,tpr_at_default,0.125
+binoculars,synthetic,Qwen,rec_scratch_at_1pct,0.1895424836601307
+binoculars,synthetic,Qwen,rec_rewrite_at_1pct,0.024539877300613498
+binoculars,synthetic,Qwen,rec_notes_at_1pct,0.05952380952380952
 fast_detectgpt,synthetic,Claude,auroc,0.6903884615384616
 fast_detectgpt,synthetic,Claude,tpr_at_1pct,0.04
 fast_detectgpt,synthetic,Claude,rec_scratch_at_1pct,0.07228915662650602
@@ -248,6 +272,21 @@ desklib,placebo_prevalence,"5,000-review subsample",tpr_mean_default,0.844919871
 desklib,placebo_prevalence,"5,000-review subsample",corrected_post_share_default,0.02672355900115379
 desklib,placebo_prevalence,"5,000-review subsample",corr_rating_pre,0.13743196583483078
 desklib,placebo_prevalence,"5,000-review subsample",corr_loglen_pre,-0.34256122792110355
+binoculars,placebo_prevalence,"5,000-review subsample",threshold_1pct,-0.8275365370512009
+binoculars,placebo_prevalence,"5,000-review subsample",default_cutoff,-0.8536
+binoculars,placebo_prevalence,"5,000-review subsample",test_human_fpr_at_thr,0.015384615384615385
+binoculars,placebo_prevalence,"5,000-review subsample",test_human_fpr_at_default,0.03461538461538462
+binoculars,placebo_prevalence,"5,000-review subsample",tpr_mean_families_at_1pct,0.05963141025641026
+binoculars,placebo_prevalence,"5,000-review subsample",placebo_fpr_1pct,0.016749781145751128
+binoculars,placebo_prevalence,"5,000-review subsample",post_flag_1pct,0.012143090265326523
+binoculars,placebo_prevalence,"5,000-review subsample",tpr_mean_1pct,0.05963141025641026
+binoculars,placebo_prevalence,"5,000-review subsample",corrected_post_share_1pct,0.0
+binoculars,placebo_prevalence,"5,000-review subsample",placebo_fpr_default,0.02790516316765379
+binoculars,placebo_prevalence,"5,000-review subsample",post_flag_default,0.024476173573588052
+binoculars,placebo_prevalence,"5,000-review subsample",tpr_mean_default,0.0955128205128205
+binoculars,placebo_prevalence,"5,000-review subsample",corrected_post_share_default,0.0
+binoculars,placebo_prevalence,"5,000-review subsample",corr_rating_pre,0.03736392203566154
+binoculars,placebo_prevalence,"5,000-review subsample",corr_loglen_pre,0.07497812305447303
 fast_detectgpt,placebo_prevalence,"5,000-review subsample",threshold_1pct,1.3135718262195577
 fast_detectgpt,placebo_prevalence,"5,000-review subsample",test_human_fpr_at_thr,0.016153846153846154
 fast_detectgpt,placebo_prevalence,"5,000-review subsample",tpr_mean_families_at_1pct,0.050128205128205136
@@ -267,6 +306,16 @@ desklib,robustness_fpr_pre,rating=4.0 (subsample),fpr_at_1pct,0.0073837188488998
 desklib,robustness_fpr_pre,rating=5.0 (subsample),fpr_at_1pct,0.008677734831237701
 desklib,robustness_fpr_pre,verified_purchase=False (subsample),fpr_at_1pct,0.005761919370541189
 desklib,robustness_fpr_pre,verified_purchase=True (subsample),fpr_at_1pct,0.006160662969980366
+binoculars,robustness_fpr_pre,len_band=30-60 (subsample),fpr_at_1pct,0.023567009151835443
+binoculars,robustness_fpr_pre,len_band=61-150 (subsample),fpr_at_1pct,0.006087379011903066
+binoculars,robustness_fpr_pre,len_band=150+ (subsample),fpr_at_1pct,0.0
+binoculars,robustness_fpr_pre,rating=1.0 (subsample),fpr_at_1pct,0.01295399654595216
+binoculars,robustness_fpr_pre,rating=2.0 (subsample),fpr_at_1pct,0.016602460142125703
+binoculars,robustness_fpr_pre,rating=3.0 (subsample),fpr_at_1pct,0.00460189232781318
+binoculars,robustness_fpr_pre,rating=4.0 (subsample),fpr_at_1pct,0.023211821137723666
+binoculars,robustness_fpr_pre,rating=5.0 (subsample),fpr_at_1pct,0.018439882552988614
+binoculars,robustness_fpr_pre,verified_purchase=False (subsample),fpr_at_1pct,0.01583223040296867
+binoculars,robustness_fpr_pre,verified_purchase=True (subsample),fpr_at_1pct,0.01690700426326206
 fast_detectgpt,robustness_fpr_pre,len_band=30-60 (subsample),fpr_at_1pct,0.015851732354844137
 fast_detectgpt,robustness_fpr_pre,len_band=61-150 (subsample),fpr_at_1pct,0.011869643264250667
 fast_detectgpt,robustness_fpr_pre,len_band=150+ (subsample),fpr_at_1pct,0.0
