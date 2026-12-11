@@ -365,7 +365,7 @@ Total & 27 & 25 & 24 & 24 & 100 & 200 \\
 \end{tabular}
 \end{table}
 
-To keep labellers blind, the 200 reviews are shuffled together and shown with a neutral item number and the text only, without star rating, date, detector score or block. Calendar dates, years and year-numbered model names are replaced with a placeholder in all texts, reviews that discuss AI or bots are excluded, and lengths are limited to 30--250 words so that recent reviews do not stand out. Each labeller assigns \emph{human}, \emph{unsure} or \emph{AI} with a one-line reason, working alone; disagreements are then resolved jointly and the resolution recorded. We report inter-labeller agreement (Cohen's $\kappa$ \cite{cohen1960}) and, for each detector, accuracy and $\kappa$ against the resolved labels, weighted back to the population shares of each stratum. The pre-ChatGPT block doubles as a check on the labellers themselves: any review they mark as AI there is a human false alarm. % TODO: confirm 2026 block median length after the 250-word cap (currently ~98 words vs ~51 for 2021-23) and note it as a limitation.
+To keep labellers blind, the 200 reviews are shuffled together and shown with a neutral item number and the text only, without star rating, date, detector score or block. Calendar dates, years and year-numbered model names are replaced with a placeholder in all texts, reviews that discuss AI or bots are excluded, and lengths are limited to 30--250 words so that recent reviews do not stand out. Each labeller assigns \emph{human}, \emph{unsure} or \emph{AI} with a one-line reason, working alone, and the answer key is opened only after both have finished. We report inter-labeller agreement (Cohen's $\kappa$ \cite{cohen1960}) overall, by block and by flagged status. Disagreements are then resolved jointly and the resolution recorded; the results below are computed before that step, from the two independent labels. Each review gets a human AI-score, the mean of the two labels coded human $=0$, unsure $=0.5$, AI $=1$. For each detector we report the Spearman correlation of its score with this human score and its AUROC for separating reviews that at least one labeller marked AI. Because the draw over-samples flagged reviews, every statistic is weighted back to the population share of each block $\times$ flag-group stratum (e.g.\ 86\% of pre-ChatGPT reviews are flagged by none of the three detectors), and 95\% intervals come from 1,000 bootstrap resamples within strata. The pre-ChatGPT block doubles as a check on the labellers themselves: any review they mark as AI there is a human false alarm. After the 250-word cap, the 2026 reviews are still about twice as long as the 2021--23 ones (median 98 against 50--52 words), which labellers could notice.
 
 \subsection{Sub-problem A: prevalence estimation}
 
@@ -499,6 +499,40 @@ Unverified & 1.6\% & 4.6\% & 15.6\% \\
 Corrected against each group's own pre-ChatGPT false-positive rate, the post-ChatGPT AI share is higher for unverified reviews (1.1\% against 0.6\% for verified), for long reviews (2.6\% for 150+ words against 0.4\% for 30--60 words), for four- and five-star reviews (0.9\% against 0.4\% for two and three stars) and for reviewers who had written reviews before ChatGPT (1.1\% against 0.7\% for new reviewers).
 
 % TODO (Thamer): Results for Sub-problem B go before the Discussion.
+
+\subsection{Blind hand labels}
+\label{sec:reslabels}
+
+The two labellers agree on 51.5\% of the 200 reviews (Table~\ref{tab:handlabels}); Cohen's $\kappa$ is 0.11 for the three classes, 0.09 for AI against not-AI and 0.20 on the 115 reviews that neither marked unsure. This is slight agreement, in line with earlier findings that people judge machine-written text at close to chance and rely on flawed cues \cite{clark2021,jakesch2023}. The labellers also differ in how often they say AI: one marks 10 reviews as AI and 72 as unsure, the other 40 as AI and 23 as unsure. Both mark AI in only four reviews, all from the 2026 snapshot, where agreement is also highest ($\kappa=0.32$ for AI against not-AI).
+
+Human judgement is not a reliable gold standard here. In the pre-ChatGPT block, where every review is human, one labeller marks none as AI but the other marks 13\% (95\% CI 6--21\%, population-weighted), so humans also produce false alarms on AI-like style. The post-ChatGPT share marked AI by at least one labeller (12.6\%, CI 4.5--22.5\%) is no higher than the pre-ChatGPT share (13.1\%), while the 2026 snapshot stands apart at 44\% (CI 38--52\%). The labels thus agree with the detector that AI text was rare in 2023 and more common in the 2026 snapshot, without being able to measure the 2023 share.
+
+\begin{table}[t]
+\centering
+\caption{Detector scores against the blind human labels (200 reviews). Spearman $\rho$ with the mean human AI-score (human $=0$, unsure $=0.5$, AI $=1$), by block, and AUROC for reviews marked AI by at least one labeller; all population-weighted within blocks; 95\% bootstrap CIs in brackets for the pooled columns.}
+\label{tab:handlabels}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{4}{c}{Spearman $\rho$ with human score} & AUROC \\
+\cmidrule(lr){2-5}
+Detector & All & Pre & Post & 2026 & All \\
+\midrule
+Ours & \textbf{0.62} [.55,.70] & 0.20 & \textbf{0.38} & \textbf{0.75} & 0.79 [.73,.87] \\
+Fakespot & 0.46 [.36,.56] & 0.16 & 0.09 & 0.68 & 0.78 [.71,.86] \\
+HC3 & 0.44 [.30,.56] & \textbf{0.25} & 0.27 & 0.59 & \textbf{0.80} [.71,.88] \\
+DeBERTa & 0.44 [.32,.56] & 0.21 & $-$0.10 & \textbf{0.75} & 0.79 [.69,.88] \\
+Binoculars & 0.26 [.11,.39] & 0.06 & 0.19 & 0.36 & 0.71 [.60,.80] \\
+Fast-DetectGPT & 0.25 [.10,.39] & 0.09 & 0.21 & 0.36 & 0.70 [.60,.80] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our detector's score tracks the human score more closely than any other detector when the blocks are pooled ($\rho=0.62$ against 0.44--0.46 for the off-the-shelf classifiers and about 0.25 for the zero-shot methods), and it has the highest within-block correlation in the post-ChatGPT and 2026 blocks. Within the pre-ChatGPT block every detector agrees only weakly with the labellers ($\rho\le0.25$), which is expected, since the labels there are human false alarms on style. AUROCs are similar for the four supervised detectors (0.78--0.80) and lower for the zero-shot ones (about 0.70). With only four reviews that both labellers mark AI, sensitivity against a consensus label cannot be estimated; on the 89 reviews both mark human, our detector flags 14\%, Fakespot 9\%, DeBERTa 11\% and HC3 under 1\% at their 1\% false-positive thresholds, mostly 2026 snapshot reviews.
+
+The labellers rely on cues that are only partly those of the detectors. Reviews they rate as more AI-like are longer ($\rho=0.27$ with log length), use more commas ($0.31$), are harder to read (Flesch $-0.26$), use fewer first-person words ($-0.25$) and carry higher star ratings ($0.29$). The reasons given most often for AI are formal or organised writing, lists of adjectives, exaggeration and ``too much information''; the reasons for human are personal experience, everyday or casual wording, negative points, slang and spelling errors. Our detector was trained on twins matched in rating and length, so it does not rely on the length and rating cues that sway the labellers.
+
 \section{Discussion}
 \label{sec:discussion}
 
@@ -529,7 +563,7 @@ Two results matter for B's tests of helpful votes and ratings. First, because th
 \item \emph{Sensitivity estimate.} The correction assumes that sensitivity on real AI reviews equals the mean sensitivity on unseen twin families (86\%). If real AI reviews are harder to detect than our twins, the true share is higher than our estimate.
 \item \emph{Scope.} Only reviews of 30 or more words are scored, because shorter texts carry too little signal; the AI share among very short reviews is unknown. The study covers one category and one platform, and the public corpus ends in September 2023.
 \item \emph{2026 snapshot.} The snapshot is small, hand-saved, ranked by Amazon rather than random, and limited to best-selling products, so it cannot be compared directly with the 2021--2023 estimates.
-\item \emph{Hand labels.} The blind hand-labelled validation is still in progress; agreement between labellers and each detector's accuracy against the labels will be reported when it is complete. \todo{fill in once labels are in.}
+\item \emph{Hand labels.} Agreement between the two labellers is slight ($\kappa=0.11$), the labellers themselves mark up to 13\% of pre-ChatGPT reviews as AI, and only four reviews are marked AI by both, so the hand labels can rank detectors by how well they track human judgement but cannot measure accuracy against true authorship. The 2026 reviews are also longer than the 2021--23 ones, which labellers may have noticed. The results are from the two independent labels; the joint resolution of the 97 disagreements may shift them slightly.
 \item \emph{Small test sets.} The in-family test sets for GPT and Claude hold only 26--30 twins, so their rates are imprecise; the leave-one-family-out test, which uses all of a family's twins, is the more reliable measure.
 \end{itemize}
 

@@ -194,3 +194,74 @@ Setup: same data and settings as the final detector, run for 3 epochs and evalua
 - **Test humans show a slightly higher false-positive rate.** The 1,300 test humans give 1.46% vs 1.00% on the calibration humans. The prevalence correction uses the shared-sample placebo rate (0.97%), not either of these.
 - **Some estimates rest on few twins.** The GPT and Claude in-family test sets are small (26–30 twins), so treat those rates as rough.
 - **Pilot data was reused in training.** The 24 shared-sample reviews that are also in the pilot pools are excluded from prevalence.
+
+## 9. Blind hand labels (`a25_score_labelled.py`, `a26_hand_labels.py` → `results/a26_*.csv`)
+
+The 200 reviews were labelled independently by Lama and Thamer. The answer key was opened only after both finished. These results use the two independent labels. The 97 disagreements are listed in `labelling/labelling_merged.xlsx` (sheet "Disagreements") for joint resolution; that file is not committed because it contains review text.
+
+**Agreement**
+
+- Raw agreement 51.5%.
+- Cohen's κ: 0.11 with 3 classes, 0.09 for AI vs not-AI, 0.20 on the 115 items with no "unsure".
+- By block (κ for AI vs not-AI):
+  - pre-ChatGPT: 0.00 (Lama marked none as AI)
+  - post-ChatGPT: −0.15
+  - 2026: 0.32
+- Flagged items: raw agreement 42%. Unflagged items: 61%.
+- Label counts: Lama 10 AI, 72 unsure, 118 human. Thamer 40 AI, 23 unsure, 137 human. Both marked AI on 4 items, all from 2026.
+
+**Share labelled AI by block** (population-weighted to undo the 50/50 flagged oversampling; 1,000 stratified bootstrap resamples)
+
+| Block | Lama | Thamer | Either | Both |
+|---|---|---|---|---|
+| Pre-ChatGPT (all human) | 0% | 13.1% (5.9–21.2) | 13.1% | 0% |
+| Post-ChatGPT 2022–23 | 4.9% | 7.6% | 12.6% (4.5–22.5) | 0% |
+| 2026 snapshot | 9.7% | 42.3% | 44.3% (38.1–51.7) | 7.7% |
+
+Pre-ChatGPT "AI" labels are human false alarms on AI-like style. The post-ChatGPT block is no higher than pre. The 2026 snapshot stands apart.
+
+**Detectors vs the human AI-score** (mean of the two labels: human 0, unsure 0.5, AI 1; weighted)
+
+| Detector | Spearman, all | Pre | Post | 2026 | AUROC vs "either AI" |
+|---|---|---|---|---|---|
+| Ours | **0.62** (0.55–0.70) | 0.20 | **0.38** | **0.75** | 0.79 (0.73–0.87) |
+| Fakespot | 0.46 (0.36–0.56) | 0.16 | 0.09 | 0.68 | 0.78 |
+| HC3 | 0.44 (0.30–0.56) | **0.25** | 0.27 | 0.59 | 0.80 |
+| DeBERTa | 0.44 (0.32–0.56) | 0.21 | −0.10 | **0.75** | 0.79 |
+| Binoculars | 0.26 (0.11–0.39) | 0.06 | 0.19 | 0.36 | 0.71 |
+| Fast-DetectGPT | 0.25 (0.10–0.39) | 0.09 | 0.21 | 0.36 | 0.70 |
+
+On the 89 items both labellers marked human, the share flagged at each detector's 1%-FPR threshold is:
+
+| Detector | Flagged |
+|---|---|
+| Ours | 14% |
+| DeBERTa | 11% |
+| Fakespot | 9% |
+| Fast-DetectGPT | 3% |
+| Binoculars | 2% |
+| HC3 | <1% |
+
+These flags are mostly 2026 reviews. Only 4 items were marked AI by both labellers, so consensus sensitivity cannot be estimated.
+
+**What drives the human AI-labels** (weighted Spearman with the human score)
+
+| Feature | Spearman |
+|---|---|
+| Commas | +0.31 |
+| Rating | +0.29 |
+| Log length | +0.27 |
+| Flesch readability | −0.26 |
+| First-person words | −0.25 |
+
+MATTR, sentence length, punctuation and exclamation marks are all n.s.
+
+**Most common reasons**
+
+- **For "AI":** Thamer gave "formal writing" (20), "list of adjectives" (10) and "exaggeration" (5). Lama gave "too much info" (4) and "lists" (3).
+- **For "human":** personal experience, everyday or casual wording, negative points, slang, and typos or spelling errors.
+
+**Caveats**
+
+- 2026 reviews are about twice as long (median 98 vs 50–52 words), which labellers could notice.
+- Pooled correlations partly reflect differences between blocks.

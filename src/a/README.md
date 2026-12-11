@@ -21,13 +21,17 @@ outputs go to `results/a/`. The full set of numbers, with the script behind each
 | 7 | `a22_extra_detectors.py` + `a23_eval_extra.py` | Two more comparison detectors on the same texts: desklib DeBERTa-v3 (MIT) and Binoculars (Qwen2.5-1.5B base/instruct pair) | `results/a/a23_*` |
 | 8 | `a19_training_curves.py` | Train/validation loss and AUROC every quarter epoch (3 epochs) | `results/a/a19_training_curves.csv` |
 | 9 | `a20_eda_twins.py`, `a21_paper_figures.py` | Exploratory analysis of the twin data; paper figures | `paper/figures/*.pdf` |
+| 9b | `a25_score_labelled.py`, `a26_hand_labels.py` | Blind hand labels: agreement, human AI-share by block, detectors vs labels (population-weighted, bootstrap CIs) | `results/a/a26_*`, `results/a/labels/` |
 | 10 | `a24_handoff.py` | Agreed handoff files for B | `results/scores/a_scores.parquet`, `results/scores/b_scores_lama.parquet`, `results/a/a_detector_comparison.csv`, `results/a/a_monthly_prevalence.csv` |
 
 Pilot scripts kept for the record: `a01`-`a06` (first pilot with small open models: Qwen2.5-1.5B,
 SmolLM2-1.7B, TinyLlama-1.1B; their twins are also used in final training), `a08` (Steam pilot),
 `a09`-`a10` (parse and score the hand-saved 2026 snapshot; the raw pages are not committed).
-The two scripts that build the blind hand-labelling set (`a07`, `a11`) are held back until both
-labellers have finished, so the answer key cannot be regenerated.
+Hand labels: `a11_build_labelling_200.py` builds the blind 200-review set (sheets and answer key in
+`data/a/labelling/`, not committed; `a07` is the earlier 240-item version). After both labellers
+finished, `a25_score_labelled.py` scores the 200 reviews with DeBERTa, Binoculars and Fast-DetectGPT and
+`a26_hand_labels.py` merges the sheets, computes agreement and compares every detector with the labels
+(`results/a/a26_*`, ids and labels without text in `results/a/labels/`).
 
 ## Models used
 
