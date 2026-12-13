@@ -4,6 +4,11 @@
 3) With the answer key: human AI-label share by block (reweighted to the population: the draw over-sampled detector-flagged
    reviews, 50/50 within each block, spread evenly over four flag groups), detector agreement with the human labels,
    style features vs human AI-labels, and the most common reasons. Stratified bootstrap (1,000) for 95% CIs.
+4) Final labels: agreed items keep their label; the 97 disagreements were split between the labellers, each settling
+   their items alone after reading both labels and reasons (still blind to block and scores). Inputs (contain texts, NOT
+   committed): labelling/disagreements_for_sunday.xlsx (Lama), labelling/labelling_disagreements_97_THAMER.xlsx (Thamer);
+   R014/R017, left open by both, set to human by Lama on 13 Dec. Adds final-label shares, detector AUROC and flag rates
+   against the final label, and results/a26_resolution_switches.csv (kept own label / took the other's).
 Outputs: results/a26_*.csv / .json, results/a26_labels_ids_only.csv (ids + labels + reasons, no text)
 """
 import json, re, string, numpy as np, pandas as pd, openpyxl
@@ -20,16 +25,42 @@ m = (K.merge(L[["item_id", "label", "reason"]].rename(columns={"label": "lama", 
 assert len(m) == 200 and m.lama.notna().all() and m.thamer.notna().all(), (len(m), m.lama.isna().sum(), m.thamer.isna().sum())
 m["agree"] = m.lama == m.thamer
 
+# ---------- final labels: agreed items keep the shared label; the 97 disagreements were split between the two labellers,
+# each deciding alone after reading both labels and reasons (blind to block and scores); 4 items were settled by both (all agree)
+RL = pd.read_excel("data/a/labelling/disagreements_for_sunday.xlsx", "Disagreements").rename(columns={"Item": "item_id", "FINAL label": "final", "How resolved / note": "why"})
+RT = pd.read_excel("data/a/labelling/labelling_disagreements_97_THAMER.xlsx", "Disagreements").rename(columns={"Item": "item_id", "Final label": "final", "Final reason": "why"})
+RL = RL[RL.final.notna()].assign(resolver="lama")[["item_id", "final", "why", "resolver"]]
+RT = RT[RT.final.notna()].assign(resolver="thamer")[["item_id", "final", "why", "resolver"]]
+RX = pd.DataFrame({"item_id": ["R014", "R017"], "final": ["human", "human"], "why": ["settled by Lama after review (13 Dec)"] * 2, "resolver": ["lama"] * 2})
+R = pd.concat([RL, RT, RX]); R["final"] = R.final.map(norm)
+both = R[R.item_id.duplicated(keep=False)]
+assert both.groupby("item_id").final.nunique().eq(1).all(), both
+R = R.groupby("item_id").agg(final=("final", "first"), why=("why", lambda x: " | ".join(map(str, x))),
+                             resolver=("resolver", lambda x: "both" if len(x) > 1 else x.iloc[0])).reset_index()
+m = m.merge(R, on="item_id", how="left")
+m.loc[m.agree, "final"] = m.lama[m.agree]; m.loc[m.agree, "resolver"] = "agreed"
+assert m.final.notna().all() and set(m.item_id[~m.agree]) <= set(R.item_id), m.final.isna().sum()
+own = lambda r: r.lama if r.resolver == "lama" else r.thamer
+oth = lambda r: r.thamer if r.resolver == "lama" else r.lama
+res_ = m[m.resolver.isin(["lama", "thamer"])].copy()
+res_["kept_own"] = [f == own(r) for f, (_, r) in zip(res_.final, res_.iterrows())]
+res_["took_other"] = [f == oth(r) for f, (_, r) in zip(res_.final, res_.iterrows())]
+sw = res_.groupby("resolver").agg(n=("item_id", "size"), kept_own=("kept_own", "sum"), took_other=("took_other", "sum"))
+sw["neither"] = sw.n - sw.kept_own - sw.took_other
+sw.loc["both (overlap, all agree)"] = [int((m.resolver == "both").sum()), np.nan, np.nan, np.nan]
+sw.to_csv("results/a/a26_resolution_switches.csv")
+
 # ---------- 1) merged workbook ----------
 wb = openpyxl.load_workbook("data/a/labelling/labelling_merge_template.xlsx"); ws = wb["Merged"]
 pos = {ws.cell(r, 1).value: r for r in range(2, ws.max_row + 1)}
 for _, r in m.iterrows():
     i = pos[r.item_id]
     ws.cell(i, 3, r.lama); ws.cell(i, 4, r.lama_reason); ws.cell(i, 5, r.thamer); ws.cell(i, 6, r.thamer_reason)
+    ws.cell(i, 8, r.final); ws.cell(i, 9, "agreed" if r.agree else f"resolved by {r.resolver}: {r.why}")
 d = wb.create_sheet("Disagreements")
 d.append(["item_id", "review text (as shown)", "Lama label", "Lama reason", "Thamer label", "Thamer reason", "final agreed label", "how resolved"])
 for _, r in m[~m.agree].iterrows():
-    d.append([r.item_id, r.text_shown, r.lama, r.lama_reason, r.thamer, r.thamer_reason, None, None])
+    d.append([r.item_id, r.text_shown, r.lama, r.lama_reason, r.thamer, r.thamer_reason, r.final, f"{r.resolver}: {r.why}"])
 d.column_dimensions["B"].width = 90
 for row in d.iter_rows(min_row=2):
     row[1].alignment = openpyxl.styles.Alignment(wrap_text=True, vertical="top")
@@ -112,6 +143,8 @@ def stats(g):
         o[f"AI_share_{who}"] = wmean((g[who] == "AI").to_numpy(), w)
         o[f"unsure_share_{who}"] = wmean((g[who] == "unsure").to_numpy(), w)
     o["AI_share_both"] = wmean(g.both_AI.to_numpy(), w); o["AI_share_either"] = wmean(g.either_AI.to_numpy(), w)
+    o["AI_share_final"] = wmean((g.final == "AI").to_numpy(), w); o["unsure_share_final"] = wmean((g.final == "unsure").to_numpy(), w)
+    o["human_share_final"] = wmean((g.final == "human").to_numpy(), w)
     o["mean_human_score"] = wmean(g.h_mean.to_numpy(), w)
     hm = g.h_mean.to_numpy(); cons = g.consensus.to_numpy()
     for k, (c, t) in DET.items():
@@ -119,6 +152,10 @@ def stats(g):
         o[f"{k}_flag_rate"] = wmean(f, w)
         o[f"{k}_spearman_vs_human"] = wcorr(wrank(x), wrank(hm), w) if hm.std() > 0 else np.nan
         o[f"{k}_auroc_vs_either_AI"] = wauc(g.either_AI, x, w)
+        fa = (g.final == "AI").to_numpy(); fh = (g.final == "human").to_numpy(); fm = fa | fh
+        o[f"{k}_auroc_vs_final_AI"] = wauc(fa[fm], x[fm], w[fm]) if fm.sum() > 1 else np.nan
+        o[f"{k}_flag_rate_on_final_AI"] = wmean(f[fa], w[fa]) if fa.any() else np.nan
+        o[f"{k}_flag_rate_on_final_human"] = wmean(f[fh], w[fh]) if fh.any() else np.nan
         cm = cons != None
         if cm.sum() > 1:
             yy = cons[cm] == "AI"; ww = w[cm]
@@ -184,8 +221,8 @@ for who in ["lama", "thamer"]:
 pd.DataFrame(rr).to_csv("results/a/a26_reasons.csv", index=False)
 
 # ids + labels only (no text) for the repository
-m[["item_id", "review_id", "source", "block", "group", "flag_group", "lama", "lama_reason", "thamer", "thamer_reason", "agree", "w"]] \
-    .to_csv("results/a/a26_labels_ids_only.csv", index=False)
+m[["item_id", "review_id", "source", "block", "group", "flag_group", "lama", "lama_reason", "thamer", "thamer_reason", "agree", "final", "resolver", "w"]] \
+    .to_csv("results/a/labels/hand_labels_ids_only.csv", index=False)
 pr = lambda s: print(s, flush=True)
 pr(ct); pr(ag[["n", "raw_agreement", "kappa_3class", "kappa_AI_vs_not", "n_no_unsure", "kappa_no_unsure", "lama_AI", "thamer_AI"]].round(3).to_string())
 pr(res[res.metric.str.contains("AI_share|mean_human")].round(3).to_string())
