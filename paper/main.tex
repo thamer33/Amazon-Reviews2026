@@ -400,6 +400,39 @@ Total & 27 & 25 & 24 & 24 & 100 & 200 \\
 
 To keep labellers blind, the 200 reviews are shuffled together and shown with a neutral item number and the text only, without star rating, date, detector score or block. Calendar dates, years and year-numbered model names are replaced with a placeholder in all texts, reviews that discuss AI or bots are excluded, and lengths are limited to 30--250 words so that recent reviews do not stand out. Each labeller assigns \emph{human}, \emph{unsure} or \emph{AI} with a one-line reason, working alone, and the answer key is opened only after both have finished. We report inter-labeller agreement (Cohen's $\kappa$ \cite{cohen1960}) overall, by block and by flagged status. The 97 disagreements are then resolved to give one final label per review: each labeller settles about half of them alone, after reading both labels and reasons and still blind to block and detector scores (four items settled by both received the same label). Agreement and the human AI-score below use the two independent labels; the final label is used to measure how well each detector separates reviews judged AI from those judged human. Each review gets a human AI-score, the mean of the two labels coded human $=0$, unsure $=0.5$, AI $=1$. For each detector we report the Spearman correlation of its score with this human score and, against the final label (AI against human, unsure excluded), its AUROC and the share of each class it flags at its 1\% false-positive threshold. Because the draw over-samples flagged reviews, every statistic is weighted back to the population share of each block $\times$ flag-group stratum (e.g.\ 86\% of pre-ChatGPT reviews are flagged by none of the three detectors), and 95\% intervals come from 1,000 bootstrap resamples within strata. The pre-ChatGPT block doubles as a check on the labellers themselves: any review they mark as AI there is a human false alarm. After the 250-word cap, the 2026 reviews are still about twice as long as the 2021--23 ones (median 98 against 50--52 words), which labellers could notice.
 
+\subsection{Sub-problem A: evaluation metrics}
+\label{sec:metrics}
+
+At a threshold $\tau$, a review is flagged if its score $s\ge\tau$. Among AI-written reviews, TP are flagged and FN missed; among human reviews, FP are flagged and TN not. We use
+\begin{equation}
+\mathrm{TPR}=\frac{TP}{TP+FN},\qquad \mathrm{FPR}=\frac{FP}{FP+TN}.
+\label{eq:tprfpr}
+\end{equation}
+TPR (sensitivity) is the share of AI reviews caught; FPR is the share of human reviews wrongly flagged. Because AI reviews are rare, even a small FPR can outnumber the true AI reviews, so every detector is compared at the threshold that fixes FPR at 1\% on held-out human reviews and judged by its TPR there.
+
+AUROC measures how well a score ranks AI above human reviews over all thresholds at once, which allows detectors with different score scales to be compared:
+\begin{equation}
+\mathrm{AUROC}=\frac{1}{n_A n_H}\sum_{i\in A}\sum_{j\in H}\Big[\mathbf{1}(s_i>s_j)+\tfrac12\,\mathbf{1}(s_i=s_j)\Big],
+\label{eq:auroc}
+\end{equation}
+the probability that a random AI review scores higher than a random human one (0.5 is chance, 1 is perfect). For the hand-labelled set, each pair is weighted by $w_iw_j$, the reviews' population weights.
+
+Agreement between two raters (two labellers, or a detector and a labeller) is measured by Cohen's $\kappa$ \cite{cohen1960}, which discounts the agreement expected by chance:
+\begin{equation}
+\kappa=\frac{p_o-p_e}{1-p_e},\qquad p_e=\sum_k p_{1k}\,p_{2k},
+\label{eq:kappa}
+\end{equation}
+where $p_o$ is the observed share of agreement and $p_{1k}$, $p_{2k}$ are the shares of class $k$ given by each rater. Raw agreement alone is misleading when one class (human) dominates.
+
+How closely a detector's score follows human judgement is measured by Spearman's $\rho$, the Pearson correlation of ranks:
+\begin{equation}
+\rho=\frac{\sum_i w_i\,(r_i-\bar r)(q_i-\bar q)}{\sqrt{\sum_i w_i\,(r_i-\bar r)^2\;\sum_i w_i\,(q_i-\bar q)^2}},
+\label{eq:spearman}
+\end{equation}
+where $r_i$ and $q_i$ are the ranks of review $i$ by detector score and by human AI-score, and $w_i$ its population weight (all $w_i=1$ when unweighted). Ranks are used because the human score takes only five values and the detectors' scores have different scales.
+
+Uncertainty is measured with the percentile bootstrap: the data are resampled with replacement $B$ times within strata (months for prevalence; block $\times$ flag group for the hand labels), the statistic $\hat\theta^{*}_b$ is recomputed each time, and the 95\% interval is $[\hat\theta^{*}_{(2.5\%)},\,\hat\theta^{*}_{(97.5\%)}]$. We use it because the corrected share, weighted AUROC and weighted $\rho$ have no simple standard-error formula.
+
 \subsection{Sub-problem A: prevalence estimation}
 
 Counting flagged reviews overstates the AI share by the false-positive rate. We therefore estimate the monthly share in two independent ways and report both; where they agree, the estimate is credible.
