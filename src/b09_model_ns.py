@@ -42,7 +42,10 @@ def main():
     count(rows, "main: pre-ChatGPT", main_s[main_s["post_chatgpt"] == 0])
     count(rows, "main: post-ChatGPT", main_s[main_s["post_chatgpt"] == 1])
     count(rows, "main: until March 2023", main_s[main_s["date"] < SENSITIVITY_END])
-    pooled = pd.concat([main_s, unver], ignore_index=True)
+    # as in b04/b08: a review in both the main sample and the booster is kept once
+    pooled = (pd.concat([main_s.assign(source="main"), unver.assign(source="unverified")],
+                        ignore_index=True)
+              .drop_duplicates(["user_id", "text"], keep="first"))
     count(rows, "H1a pooled", pooled)
     count(rows, "H1a verified only", pooled[pooled["verified"] == 1])
     count(rows, "H1a unverified only", pooled[pooled["verified"] == 0])
