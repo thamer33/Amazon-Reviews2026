@@ -1,0 +1,9 @@
+sample,reviews,clusters,cluster_var
+main: all,54448,33819,parent_asin
+main: pre-ChatGPT,37961,25025,parent_asin
+main: post-ChatGPT,16487,12347,parent_asin
+main: until March 2023,45628,29386,parent_asin
+H1a pooled,110027,60677,parent_asin
+H1a verified only,45625,27449,parent_asin
+H1a unverified only,64402,40338,parent_asin
+H3 panel,20921,5000,user_id
