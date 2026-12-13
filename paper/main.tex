@@ -159,6 +159,38 @@ The training material for A's detector comes from pre-ChatGPT reviews in the ful
 
 Because the public corpus ends in September 2023, we add a small present-day snapshot to see whether the pattern continued. In December 2026 we saved by hand, through a normal browser session, the review pages of 50 best-selling Beauty \& Personal Care products on amazon.com (eight reviews per product, the platform's default ``top reviews'' order), and parsed the saved pages offline. No automated collection was used. The snapshot holds 400 reviews from U.S. customers, all marked as verified purchases, most of them posted in 2026; reviewer names are not stored. Because the reviews are selected by Amazon's ranking rather than at random, the snapshot is used to compare detector behaviour and as part of the hand-labelled validation set, not to estimate population prevalence.
 
+\subsection{Overview of datasets}
+
+Table~\ref{tab:datasets} lists every dataset used in the paper, its size and its role. All samples are drawn from the same corpus with a fixed random seed (42), and no review is used both to train the detector and to measure prevalence or estimate B's models.
+
+\begin{table}[t]
+\centering
+\caption{Datasets used, sizes and purpose}
+\label{tab:datasets}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}X r >{\raggedright\arraybackslash}p{2.9cm}@{}}
+\toprule
+Dataset & Reviews & Used for \\
+\midrule
+Full corpus, Jan 2021--Sep 2023 & 9,084,957 & Population; source of all samples \\
+Shared sample (month-stratified) & 148,158 & Descriptives \\
+\quad of which 30+ words & 54,448 & Prevalence (A); all B models \\
+\quad\quad before / after ChatGPT & 37,961 / 16,487 & Placebo FPR / AI share \\
+Unverified booster & 56,821 & H1a \\
+Reviewer panel (5,000 reviewers) & 20,921 & H3 (12,101 before, 8,820 after) \\
+Detector human pool & 6,300 & 2,000 twin sources, 3,000 calibration, 1,300 test \\
+Pilot human pool & 1,600 & Extra training pairs \\
+AI twins, main (4 families) & 1,172 & Training; unseen-family test \\
+AI twins, pilot (3 small models) & 1,106 & Training only \\
+Final training set (balanced) & 3,864 & 1,932 human + 1,932 AI \\
+Hand-labelled set & 200 & Validation against human judgement \\
+2026 snapshot & 400 & Descriptive comparison \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 %=====================================================================
 \section{Methodology}
 \label{sec:method}
@@ -335,6 +367,8 @@ The last three are scored on the same texts: all twins, the human calibration an
 \end{itemize}
 New twins are split by product into training (70\%), calibration (15\%) and in-family test (15\%) parts. The fine-tuned detector's scores are calibrated with isotonic regression on the 3,000 human validation reviews plus the calibration twins, so that a score can be read as the probability that a review is AI-written under the training mix. The decision threshold is the 99th percentile of the scores of the human validation reviews, i.e.\ a 1\% false-positive rate on pre-ChatGPT text that is not part of the shared sample. Off-the-shelf detectors are reported both at their usual 0.5 cut-off and at the same 1\% false-positive threshold.
 
+\textit{Training settings.} The detector is \texttt{roberta-base} with a two-class head, trained with AdamW (learning rate $2\times10^{-5}$, weight decay 0.01), a batch size of 8 with gradient accumulation over 2 steps (effective batch 16), a linear schedule with 6\% warm-up, cross-entropy loss and 2 epochs, with random seed 2026. The balanced training set holds 1,932 human and 1,932 AI reviews (Qwen 808, SmolLM 504, Llama 283, GPT 135, Claude 135, TinyLlama 67). Inputs are truncated to 256 tokens, which shortens only 2.2\% of the 30+ word reviews (median 66 tokens, 95th percentile 188), so almost every review is seen in full. We chose RoBERTa-base because it is the standard backbone for supervised machine-text detection (both Fakespot and HC3 use it), it handles short informal text well, and it trains in about ten minutes per run on a laptop (Apple M4, 16\,GB, PyTorch MPS backend), which made the leave-one-family-out retraining feasible. The number of epochs was fixed from the training curves (Fig.~\ref{fig:curves}): validation loss stops improving after two. Each leave-one-family-out model is retrained from scratch with the same settings. The stylometric baseline is a standardised logistic regression ($C=0.5$) on the same pairs. Twins are generated with \texttt{mlx-lm} 0.32 for the open models (at most $1.8\times$ the human word count plus 40 tokens) and with the official OpenAI and Anthropic Python libraries for the API models; the API cost for all 395 commercial twins was USD 0.13. Analyses use Python 3.14 with PyTorch 2.15, Transformers 5.26, scikit-learn 1.9 and statsmodels 0.15.
+
 \subsection{Sub-problem A: evaluation}
 
 Every detector, including the off-the-shelf ones, is judged on the same four tests, so that the choice of detector for B rests on evidence rather than on which one gives the cleanest regression.
@@ -382,16 +416,16 @@ Counting flagged reviews overstates the AI share by the false-positive rate. We 
 \hat{\pi}_t = \frac{\hat{p}_t - \mathrm{FPR}}{\mathrm{TPR} - \mathrm{FPR}},
 \label{eq:rg}
 \end{equation}
-truncated to $[0,1]$. Applied to pre-ChatGPT months, it should be close to zero, which provides a built-in check.
+truncated to $[0,1]$. Applied to pre-ChatGPT months, it should be close to zero, which provides a built-in check. The two error rates are measured on data the detector was not trained on: $\mathrm{FPR}=0.97\%$ is the weighted flag rate on the 37,937 pre-ChatGPT reviews of the shared sample that were not used in training, and $\mathrm{TPR}=85.8\%$ is the mean, over the four main families, of the share of twins flagged by the model trained without that family. The flag rate after ChatGPT is 1.70\%, so the corrected share is $(1.70-0.97)/(85.8-0.97)=0.86\%$. The estimator assumes that real AI reviews are as detectable as our twins from unseen families, which is why TPR comes from the leave-one-family-out test rather than from twins of families the detector was trained on.
 
 \textit{2) Corpus-level mixture.} Following Liang et al. \cite{liang2024monitoring}, the reviews of month $t$ are treated as draws from a mixture of a human distribution $P_H$, estimated from pre-ChatGPT reviews, and an AI distribution $P_A$, estimated from the generated twins:
 \begin{equation}
 P_t(x) = (1-\alpha_t)\,P_H(x) + \alpha_t\,P_A(x),
 \label{eq:mix}
 \end{equation}
-where $x$ is a review represented by its word occurrences (or, alternatively, its detector score). The mixing weight $\alpha_t$ is estimated by maximum likelihood over all reviews in the month. The estimator never labels a single review, so individual false positives do not accumulate.
+where $x$ is a review represented by which words it contains. Concretely, the vocabulary is the 1,464 words that occur at least 30 times across the two reference sets; each review is coded as a binary vector of word occurrence; $P_H$ and $P_A$ treat words as independent Bernoulli variables whose probabilities are estimated with add-one smoothing from 4,000 pre-ChatGPT human reviews of the calibration and test pools (not in the shared sample) and from all 2,695 generated twins (main and pilot). The mixing weight $\alpha_t$ is then the value on a fine grid in $[0,1]$ that maximises the sample-weighted log-likelihood $\sum_i w_i \log\{1+\alpha_t(r_i-1)\}$, where $r_i=P_A(x_i)/P_H(x_i)$. The estimator never labels a single review, so individual false positives do not accumulate.
 
-For both estimators, sample weights are applied and 95\% confidence intervals come from 1,000 bootstrap resamples within month; for the corrected share the bootstrap also resamples the placebo and test sets, so that uncertainty in FPR and TPR is carried into the interval. A difference-in-differences style comparison checks whether the post-release level exceeds the month-to-month variation before release. The same detector and correction are applied to the 2026 snapshot, with the caveat that its reviews are ranked, not random. For RQ-A3, the corrected share is broken down by verified status, length band, star rating, and whether the reviewer had posted before ChatGPT.
+For both estimators, sample weights are applied and 95\% confidence intervals come from bootstrap resamples within month (1,000 for the corrected share, 300 for the mixture); for the corrected share the bootstrap also resamples the placebo reviews and the unseen-family twins, so that uncertainty in FPR and TPR is carried into the interval. A difference-in-differences style comparison checks whether the post-release level exceeds the month-to-month variation before release. The same detector and correction are applied to the 2026 snapshot, with the caveat that its reviews are ranked, not random. For RQ-A3, the corrected share is broken down by verified status, length band, star rating, and whether the reviewer had posted before ChatGPT.
 
 \subsection{Sub-problem B: variables}
 
