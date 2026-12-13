@@ -439,7 +439,31 @@ where $V_i$ is the number of helpful votes for review $i$, $\mathrm{AI}_i$ is it
 
 \textit{Returning reviewers (H3).} On the 5,000-reviewer panel, each reviewer's mean AI score, AI-flagged share, length and lexical diversity are compared before and after ChatGPT with Wilcoxon signed-rank tests, and a reviewer fixed-effects regression of the AI score on a post-ChatGPT indicator removes stable differences between reviewers.
 
-\textit{Implementation details.} All B models are estimated in Python with statsmodels (scripts \texttt{src/models.py}, \texttt{b07\_three\_detectors.py} and \texttt{b08\_extra\_lama.py}). The vote models are NB2 negative binomial regressions fitted by maximum likelihood. Start values come from a Poisson fit, and Newton, BFGS and Nelder--Mead (followed by a BFGS polish) are tried in turn until the optimiser reports convergence with a dispersion parameter $\alpha > 0.001$. We added this check because in a first run BFGS stopped at $\alpha = 0$, which reduces the model to a Poisson regression and understates the standard errors; in the final models Newton's method converged every time, with $\alpha$ between 2.6 and 3.9. The rating models are OLS. In all models standard errors are clustered by product (parent ASIN); in the H3 fixed-effects models, which demean each reviewer's reviews, they are clustered by reviewer. Log word count and log product rating count are $\log(1+x)$; title length is the number of words in the title (0 if none); review age is $\log(1+\text{days})$ from 1 October 2023. The vote models use all controls plus review age or month fixed effects; the rating models leave out star rating and rating extremity, which are the outcome, and always include month fixed effects. Every review in the main sample has a product rating count, so no review is lost to missing controls: the vote and rating models use all 54,448 reviews (37,961 before ChatGPT, 16,487 after, 45,628 up to March 2023), and 24 fewer with our detector. The H1a models use 110,027 pooled reviews (45,625 verified, 64,402 unverified; 110 fewer with our detector) and the H3 models 20,921 reviews by 5,000 reviewers (20,891 with our detector).
+\textit{Implementation details.} All B models are estimated in Python 3.13 with statsmodels 0.15 (scripts \texttt{src/models.py}, \texttt{b07\_three\_detectors.py} and \texttt{b08\_extra\_lama.py}). The vote models are NB2 negative binomial regressions fitted by maximum likelihood. Start values come from a Poisson fit, and Newton, BFGS and Nelder--Mead (followed by a BFGS polish) are tried in turn until the optimiser reports convergence with a dispersion parameter $\alpha > 0.001$. We added this check because in a first run BFGS stopped at $\alpha = 0$, which reduces the model to a Poisson regression and understates the standard errors; in the final models Newton's method converged every time, with $\alpha$ between 2.6 and 3.9. The rating models are OLS. In all models standard errors are clustered by product (parent ASIN); in the H3 fixed-effects models, which demean each reviewer's reviews, they are clustered by reviewer. Log word count and log product rating count are $\log(1+x)$; title length is the number of words in the title (0 if none); review age is $\log(1+\text{days})$ from 1 October 2023. The vote models use all controls plus review age or month fixed effects; the rating models leave out star rating and rating extremity, which are the outcome, and always include month fixed effects. Every review in the main sample has a product rating count, so no review is lost to missing controls: the vote and rating models use all 54,448 reviews of 33,819 products, and 24 fewer reviews with our detector. Table~\ref{tab:bN} gives the number of reviews and of clusters behind every model (script \texttt{b09\_model\_ns.py}).
+
+\begin{table}[t]
+\centering
+\caption{Sub-problem B: reviews and clusters behind each model. Standard errors are clustered by product ($^{\dagger}$by reviewer in H3). ``Ours'': reviews with our detector, which drops the reviews A used in training.}
+\label{tab:bN}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Sample (models) & Reviews & Products & Ours \\
+\midrule
+Main: H1, H2, style & 54,448 & 33,819 & 54,424 \\
+\quad Pre-ChatGPT (placebo) & 37,961 & 25,025 & 37,937 \\
+\quad Post-ChatGPT & 16,487 & 12,347 & 16,487 \\
+\quad Until March 2023 & 45,628 & 29,386 & 45,604 \\
+H1a: main + booster & 110,027 & 60,677 & 109,917 \\
+\quad Verified only & 45,625 & 27,449 & 45,606 \\
+\quad Unverified only & 64,402 & 40,338 & 64,311 \\
+H3 panel & 20,921 & 5,000$^{\dagger}$ & 20,891 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 
 \textit{Reasons for the main choices.}
 \begin{itemize}
